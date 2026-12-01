@@ -1,12 +1,12 @@
 # Alerta360
 
-**Incidencias del campus UPSA, de principio a fin en consola.**
+**Incidencias del campus UPSA, con registro simple y mapa sobre la imagen original.**
 
 [![Compilación y pruebas](https://github.com/alejondr3/alerta360/actions/workflows/ci.yml/badge.svg)](https://github.com/alejondr3/alerta360/actions/workflows/ci.yml)
 ![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C)
-![Pruebas](https://img.shields.io/badge/escenarios-31-165c46)
+![Pruebas](https://img.shields.io/badge/escenarios-32-165c46)
 
-Registrá un problema con **bloque, aula, ID y gravedad**, consultá su ubicación en un mapa de texto y administrá su atención por prioridad. La aplicación funciona sin navegador, servidor ni conexión a Internet.
+Registrá un problema con **bloque, aula, ID y gravedad**, consultá su ubicación sobre la **imagen original publicada por Postgrado UPSA** y administrá su atención por prioridad. El registro y las operaciones se hacen en consola; el mapa se abre en el navegador. Funciona sin servidor ni conexión a Internet, con la imagen incorporada en el ejecutable.
 
 ## Inicio rápido
 
@@ -35,7 +35,7 @@ El ejecutable queda en `build/alerta360` con generadores de una configuración; 
 === ALERTA360 ===
 1 Registrar incidencia
 2 Ver incidencias
-3 Ver mapa en consola
+3 Ver mapa de la UPSA
 4 Mas opciones
 0 Salir
 ```
@@ -51,44 +51,19 @@ Gravedad (1-5): 5
 
 **5 es la mayor urgencia.** El registro se clasifica automáticamente respetando la cola de recepción y queda pendiente. El ID es único durante la sesión. Se reconocen tanto `D` y `Bloque D` como `203` y `D-203`.
 
-## Mapa en consola
+## Mapa de la UPSA con imagen
 
-La opción **3** dibuja un esquema de los bloques y muestra las incidencias activas. Cada bloque indica su cantidad y gravedad máxima; debajo aparecen **ID, aula, gravedad y estado**. Los conteos se calculan con los datos actuales, sin incidencias de ejemplo al iniciar.
+![Imagen original del campus UPSA](datos/campus-upsa.jpeg)
 
-```text
-                         CANCHA / AREAS
-  +--------------------+                          +--------------------+
-  | BLOQUE B           |                          | BLOQUE E           |
-  | Sin incidencias    |                          | Sin incidencias    |
-  +--------------------+                          +--------------------+
-  +--------------------+  +--------------------+  +--------------------+
-  | BLOQUE A           |  | BLOQUE C           |  | BLOQUE D           |
-  | ! 1 activa(s)      |  | Sin incidencias    |  | ! 1 activa(s)      |
-  | Gravedad max: 3    |  |                    |  | Gravedad max: 5    |
-  +--------------------+  +--------------------+  +--------------------+
-  +--------------------+
-  | BLOQUE CENTRAL     |
-  | Sin incidencias    |
-  +--------------------+
-  ================= ACCESO / AVENIDA =================
+La opción **3** abre `mapa_alerta360.html` en el navegador con la imagen original, sus referencias numeradas y las incidencias de la sesión. La pantalla principal tiene dos selectores, **Bloque** y **Aula**, el mapa y la lista de incidencias. Al seleccionar un reporte se muestra su gravedad, estado y ubicación. **Limpiar** quita la selección; los botones **+**, **−** y **Ver todo** permiten navegar el plano.
 
-  ! #101 | Bloque D | Aula 203 | Gravedad 5 | PENDIENTE
-  ! #102 | Bloque A | Aula 108 | Gravedad 3 | PENDIENTE
-```
+El JPEG original está incorporado y conserva sus marcas y referencias. La vista actual no utiliza la ilustración generada con IA. Las aulas se reconocen por el catálogo; sus marcadores indican una ubicación **aproximada por bloque**, sin inventar planos interiores. Los lugares sin posición verificada mantienen su información en el listado.
 
-Ejemplo ilustrativo con dos reportes. [Salida real de demostración](docs/mapa-consola.txt).
+La consola actualiza el archivo del mapa después de cada operación mientras el mapa esté activo. El navegador lo recarga cuando no se está interactuando. El panel **Más opciones**, cerrado al iniciar, reúne filtros, búsqueda del catálogo, plantas y el grafo académico.
 
-Dentro del mapa:
+### Esquema de consola opcional
 
-| Opción | Acción |
-| :---: | :--- |
-| **1** | Elegir A, B, C, D, E o CENTRAL y consultar sus incidencias y espacios docentes por planta. |
-| **2** | Ingresar un ID para ver la ficha completa, incluso si está resuelto o cancelado. |
-| **0** | Volver al menú principal. |
-
-`!` identifica incidencias activas. Las canceladas y resueltas quedan en el historial. Los reportes sin un bloque representable permanecen visibles en el listado y se cuentan como **sin bloque en el esquema**. Una ubicación explícita posterior tiene prioridad sobre el bloque original para ubicar el reporte.
-
-La disposición sigue aproximadamente la imagen de referencia del campus. **Es un esquema por bloques, sin planos interiores, escala ni distancias reales.** Las aulas se consultan por código y planta; no se inventa su posición dentro de los edificios. El mapa utiliza caracteres ASCII para funcionar también en terminales sin colores o símbolos especiales; los nombres del catálogo conservan UTF-8.
+**4 → 10** conserva el mapa ASCII. Muestra cantidades y gravedad máxima por bloque, permite consultar las aulas de un bloque y buscar una incidencia por ID. Las canceladas y resueltas se conservan en el historial. [Ejemplo del esquema](docs/mapa-consola.txt).
 
 ## Más opciones
 
@@ -102,7 +77,8 @@ La disposición sigue aproximadamente la imagen de referencia del campus. **Es u
 | **6** | Cancelar una recibida o pendiente. |
 | **7** | Gestionar costos, cierres y restauraciones de rutas. |
 | **8** | Vincular un lugar del catálogo; ingresar **206** para listar los lugares en consola. |
-| **9** | Vincular una referencia numerada del plano de origen, disponible como listado de texto. |
+| **9** | Vincular una referencia numerada de la imagen original. |
+| **10** | Consultar el esquema por bloques en consola. |
 | **0** | Volver. |
 
 Las correcciones de gravedad se deshacen mientras la incidencia siga pendiente. Si una asignación no tiene ruta, la incidencia permanece pendiente. Los registros de bloque y aula esperan una configuración verificada de rutas por bloque; no se inventa una conexión con el grafo académico.
@@ -126,7 +102,7 @@ Por ejemplo, **D-203** figura como **Laboratorio de Redes · 2da. Planta**. Un a
 | Pila LIFO | Historial de cambios de gravedad. |
 | Grafo ponderado y Dijkstra | Rutas mínimas sobre los ocho nodos académicos. |
 
-`main.cpp` gestiona las entradas. `SistemaAlerta360` coordina las operaciones; `MapaConsola` recorre los registros en modo de solo lectura. `UbicacionesCampus` contiene el catálogo. `DatosJSON` conserva la serialización de datos para verificaciones, sin generar una interfaz web.
+`main.cpp` gestiona las entradas. `SistemaAlerta360` coordina las operaciones; `MapaVisual` genera la vista sobre la imagen original y `MapaConsola` conserva el esquema de texto como alternativa. `UbicacionesCampus` contiene el catálogo. `DatosJSON` conserva la serialización de datos para la vista del mapa y las verificaciones.
 
 El grafo académico parte de **0 · Central de soporte** y conserva las zonas y pesos de la consigna. Las rutas de control cuestan 8 minutos hacia la zona 3 y 13 hacia la zona 7. Sus pesos no representan mediciones reales sobre el campus.
 
@@ -137,10 +113,10 @@ El grafo académico parte de **0 · Central de soporte** y conserva las zonas y 
 | Argumento | Resultado |
 | :--- | :--- |
 | Sin argumentos | Menú principal en consola. |
-| `--mapa` | Imprime el esquema vacío y termina. |
-| `--visual` | Alias conservado: muestra el mapa y continúa en consola. |
-| `--consigna` | Registro y menú académico originales; opción **11** imprime el mapa en consola. |
-| `--pruebas` | Ejecuta los 31 escenarios automáticos y devuelve 0 si pasan. |
+| `--mapa` | Genera y abre un mapa vacío con la imagen original, y termina. |
+| `--visual` | Abre el mapa con imagen al iniciar y continúa con la consola. |
+| `--consigna` | Registro y menú académico originales; opción **11** abre el mapa con imagen. |
+| `--pruebas` | Ejecuta los 32 escenarios automáticos y devuelve 0 si pasan. |
 
 En `--consigna`, las opciones son: 1 registrar, 2 clasificar, 3 cambiar gravedad, 4 deshacer, 5 asignar, 6 resolver, 7 cancelar, 8 buscar, 9 informes, 10 rutas, 11 mapa, 12 catálogo, 13 referencia y 0 salir.
 
@@ -151,10 +127,10 @@ En `--consigna`, las opciones son: 1 registrar, 2 clasificar, 3 cambiar gravedad
 ```
 
 ```text
-=== Resumen: 31 aprobadas, 0 fallidas ===
+=== Resumen: 32 aprobadas, 0 fallidas ===
 ```
 
-La suite verifica prioridad, cancelaciones, estructuras, Dijkstra, validaciones, catálogo y mapa de consola. El caso **T25** comprueba conteos, filtros, aulas, reubicación y que consultar el mapa no cambie los datos. GitHub Actions compila y ejecuta las pruebas en Linux y Windows; Linux también utiliza AddressSanitizer y UndefinedBehaviorSanitizer.
+La suite verifica prioridad, cancelaciones, estructuras, Dijkstra, validaciones, catálogo y mapa de consola. El caso **T25** comprueba el esquema de consola y la consulta sin cambios de datos. **T32** verifica la imagen original incorporada, la actualización del archivo y el manejo seguro de errores de escritura. GitHub Actions compila y ejecuta las pruebas en Linux y Windows; Linux también utiliza AddressSanitizer y UndefinedBehaviorSanitizer.
 
 Para reproducir una sesión completa en PowerShell:
 
@@ -167,6 +143,6 @@ Get-Content pruebas/entrada_aceptacion.txt | ./alerta360.exe --consigna
 
 ## Alcance
 
-Las incidencias permanecen en memoria hasta cerrar la aplicación. El programa libera las estructuras al salir o recibir fin de entrada. Las versiones HTML anteriores fueron retiradas del código ejecutable: el programa actual no abre el navegador ni genera archivos HTML. Los recursos gráficos de referencia conservados en `datos/` y `docs/assets/` no forman parte de la interfaz.
+Las incidencias permanecen en memoria hasta cerrar la aplicación. El programa libera las estructuras al salir o recibir fin de entrada. `mapa_alerta360.html` conserva una instantánea visual; no recupera la sesión al reiniciar. Cada sesión visual debe usar su propia carpeta para evitar compartir el archivo generado. Las imágenes y capturas de versiones anteriores conservadas en el repositorio son referencias históricas; la base actual es `datos/campus-upsa.jpeg`.
 
 Proyecto académico de Estructuras de Datos, UPSA. No es un producto oficial de la universidad. La asistencia de IA se declara en [uso_IA.txt](uso_IA.txt).

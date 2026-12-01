@@ -126,3 +126,13 @@ bloque invalido, cancelacion y mapa actualizado. Modos --mapa y --visual
 en consola, EOF dentro del mapa y del filtro: cierre seguro.
 Fixtures de aceptacion, invalidas, foto y catalogo: --consigna.
 Fixtures registro, aulas y menu simple: sin argumentos.
+
+
+MAPA CON IMAGEN ORIGINAL - 01 de diciembre de 2026
+32 escenarios aprobados con CMake/CTest. T32 verifica exportacion HTML,
+actualizacion, JPEG original por defecto y errores de escritura seguros.
+Se decodifico la imagen del HTML de demostracion: coincide byte por byte
+con datos/campus-upsa.jpeg. JavaScript verificado con node --check.
+Registro, aulas, consultas, cancelacion y aceptacion reproducidos por stdin.
+El esquema opcional ahora se consulta con 4 -> 10. No se abrieron mapas
+durante las pruebas automatizadas de entrada estandar.

@@ -1,7 +1,7 @@
 CXX ?= g++
 CXXFLAGS ?= -std=c++20 -Wall -Wextra -pedantic -O2
-SOURCES := main.cpp Estructuras.cpp GrafoCampus.cpp SistemaAlerta360.cpp Pruebas.cpp MapaConsola.cpp DatosJSON.cpp UbicacionesCampus.cpp
-HEADERS := Incidencia.h Estructuras.h GrafoCampus.h SistemaAlerta360.h MapaConsola.h DatosJSON.h UbicacionesCampus.h
+SOURCES := main.cpp Estructuras.cpp GrafoCampus.cpp SistemaAlerta360.cpp Pruebas.cpp MapaConsola.cpp MapaVisual.cpp DatosJSON.cpp UbicacionesCampus.cpp
+HEADERS := Incidencia.h Estructuras.h GrafoCampus.h SistemaAlerta360.h MapaConsola.h MapaVisual.h MapaPlantilla.inc MapaCampusImagen.inc DatosJSON.h UbicacionesCampus.h
 
 ifeq ($(OS),Windows_NT)
 TARGET := alerta360.exe

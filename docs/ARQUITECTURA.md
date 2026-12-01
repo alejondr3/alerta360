@@ -38,7 +38,7 @@ flowchart TD
 - `GrafoCampus.h/.cpp`: matriz 8x8 y Dijkstra con reconstruccion de camino.
 - `SistemaAlerta360.h/.cpp`: reglas, coordinacion, consultas e invariantes.
 - `main.cpp`: entrada validada, menu y manejo de EOF.
-- `Pruebas.cpp`: 31 escenarios reproducibles con verificaciones automaticas.
+- `Pruebas.cpp`: 32 escenarios reproducibles con verificaciones automaticas.
 - `MapaConsola.h/.cpp`: esquema ASCII, conteos e incidencias por bloque.
 - `DatosJSON.h/.cpp`: serializacion independiente de la interfaz.
 - `UbicacionesCampus.h/.cpp`: catalogo compilado de los 205 lugares UPSA.
@@ -158,3 +158,10 @@ geografica y no produce tiempos de recorrido reales.
 Una ubicacion del catalogo elegida explicitamente prevalece sobre el bloque ingresado. Las referencias del plano sin correspondencia de bloque se listan sin inventar una posicion. La vista no modifica el heap, el BST, la cola ni los estados. Su recorrido cuesta O(n) con un catalogo fijo de 205 entradas; los seis contadores requieren O(1) memoria auxiliar. No usa HTML, imagenes incorporadas, APIs de apertura del navegador ni bibliotecas externas.
 
 El menu normal tiene cuatro opciones y un submenu; `--consigna` conserva la numeracion academica. Los caracteres del esquema son ASCII y los nombres del catalogo se imprimen en UTF-8.
+
+
+## Mapa con imagen original - 01/12/2026
+
+`MapaVisual` genera un HTML autosuficiente con el JPEG original de Postgrado UPSA incorporado. `MapaPlantilla.inc` presenta bloque, aula, incidencias y un panel avanzado cerrado. `DatosJSON` se comparte con los exportadores; su funcion de escape tiene una sola definicion. El JPEG se divide en literales cortos para mantener compatibilidad con MSVC. No se incorpora la imagen generada con IA.
+
+La opcion 3 (11 en --consigna) activa el mapa y abre el navegador; las operaciones siguientes regeneran el archivo de forma atomica. --visual activa ese flujo al iniciar. La opcion 4 -> 10 conserva el mapa de texto. El esquema de consola descrito arriba sigue siendo de solo lectura. El mapa y sus consultas no cambian zonas ni rutas del grafo.

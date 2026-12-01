@@ -2,7 +2,7 @@
 === ALERTA360 ===
 1 Registrar incidencia
 2 Ver incidencias
-3 Ver mapa en consola
+3 Ver mapa de la UPSA
 4 Mas opciones
 0 Salir
 Opcion: 
@@ -15,7 +15,7 @@ Aula reconocida: D-203 Laboratorio de Redes | 2da. Planta.
 === ALERTA360 ===
 1 Registrar incidencia
 2 Ver incidencias
-3 Ver mapa en consola
+3 Ver mapa de la UPSA
 4 Mas opciones
 0 Salir
 Opcion: --- Historial hacia adelante ---
@@ -40,7 +40,7 @@ En cola: 0 (incluye canceladas sin descartar). Correcciones: 0.
 === ALERTA360 ===
 1 Registrar incidencia
 2 Ver incidencias
-3 Ver mapa en consola
+3 Ver mapa de la UPSA
 4 Mas opciones
 0 Salir
 Opcion: 
@@ -54,6 +54,7 @@ Opcion:
 7 Gestionar rutas
 8 Elegir lugar del catalogo
 9 Elegir referencia del plano
+10 Ver esquema en consola
 0 Volver
 Opcion: ID a buscar: ID 901 | PENDIENTE | gravedad 5 | ingreso 1
   Otro | ruta por configurar con el nuevo mapa
@@ -64,7 +65,7 @@ Opcion: ID a buscar: ID 901 | PENDIENTE | gravedad 5 | ingreso 1
 === ALERTA360 ===
 1 Registrar incidencia
 2 Ver incidencias
-3 Ver mapa en consola
+3 Ver mapa de la UPSA
 4 Mas opciones
 0 Salir
 Opcion: 
@@ -78,13 +79,14 @@ Opcion:
 7 Gestionar rutas
 8 Elegir lugar del catalogo
 9 Elegir referencia del plano
+10 Ver esquema en consola
 0 Volver
 Opcion: ID: Nueva gravedad (1-5): Gravedad de 901 actualizada a 3.
 
 === ALERTA360 ===
 1 Registrar incidencia
 2 Ver incidencias
-3 Ver mapa en consola
+3 Ver mapa de la UPSA
 4 Mas opciones
 0 Salir
 Opcion: 
@@ -98,13 +100,14 @@ Opcion:
 7 Gestionar rutas
 8 Elegir lugar del catalogo
 9 Elegir referencia del plano
+10 Ver esquema en consola
 0 Volver
 Opcion: Deshecho: 901 vuelve a gravedad 5.
 
 === ALERTA360 ===
 1 Registrar incidencia
 2 Ver incidencias
-3 Ver mapa en consola
+3 Ver mapa de la UPSA
 4 Mas opciones
 0 Salir
 Opcion: 
@@ -118,13 +121,14 @@ Opcion:
 7 Gestionar rutas
 8 Elegir lugar del catalogo
 9 Elegir referencia del plano
+10 Ver esquema en consola
 0 Volver
 Opcion: Falta configurar la ruta del bloque D con el nuevo mapa. La incidencia 901 permanece PENDIENTE.
 
 === ALERTA360 ===
 1 Registrar incidencia
 2 Ver incidencias
-3 Ver mapa en consola
+3 Ver mapa de la UPSA
 4 Mas opciones
 0 Salir
 Opcion: 
@@ -138,13 +142,14 @@ Opcion:
 7 Gestionar rutas
 8 Elegir lugar del catalogo
 9 Elegir referencia del plano
+10 Ver esquema en consola
 0 Volver
 Opcion: ID a cancelar: Cancelada 901; conservada en historial.
 
 === ALERTA360 ===
 1 Registrar incidencia
 2 Ver incidencias
-3 Ver mapa en consola
+3 Ver mapa de la UPSA
 4 Mas opciones
 0 Salir
 Opcion: 
@@ -158,12 +163,13 @@ Opcion:
 7 Gestionar rutas
 8 Elegir lugar del catalogo
 9 Elegir referencia del plano
+10 Ver esquema en consola
 0 Volver
 Opcion: 
 === ALERTA360 ===
 1 Registrar incidencia
 2 Ver incidencias
-3 Ver mapa en consola
+3 Ver mapa de la UPSA
 4 Mas opciones
 0 Salir
 Opcion: Liberacion: heap=0, pila=0, cola=0, BST=1, lista=1.

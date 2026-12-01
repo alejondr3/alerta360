@@ -1,4 +1,5 @@
 #include "SistemaAlerta360.h"
+#include "MapaVisual.h"
 #include "UbicacionesCampus.h"
 #include <iostream>
 #include <limits>
@@ -62,14 +63,14 @@ void gestionarRutas(GrafoCampus& grafo) {
 void menu(bool modoConsigna) {
     if (!modoConsigna) {
         std::cout << "\n=== ALERTA360 ===\n"
-            "1 Registrar incidencia\n2 Ver incidencias\n3 Ver mapa en consola\n4 Mas opciones\n0 Salir\n";
+            "1 Registrar incidencia\n2 Ver incidencias\n3 Ver mapa de la UPSA\n4 Mas opciones\n0 Salir\n";
         return;
     }
     std::cout << "\n=== ALERTA360 ===\n"
         "01 Registrar incidencia\n02 Clasificar siguiente\n03 Cambiar gravedad\n"
         "04 Deshacer gravedad\n05 Asignar siguiente\n06 Resolver\n07 Cancelar\n"
         "08 Buscar por ID\n09 Listados e indicadores\n10 Gestionar rutas\n"
-        "11 Ver mapa en consola\n12 Ubicar por catalogo UPSA (1-205)\n"
+        "11 Ver mapa de la UPSA\n12 Ubicar por catalogo UPSA (1-205)\n"
         "13 Ubicar por numero de la foto (1-36)\n00 Salir\n";
 }
 }
@@ -84,12 +85,23 @@ int main(int argc, char* argv[]) {
             std::cerr << "Uso: alerta360 [--pruebas | --mapa | --visual | --consigna]\n"; return 2;
         }
         SistemaAlerta360 sistema;
-        if (soloMapa) {
-            sistema.mostrarMapaConsola(std::cout);
-            return 0;
-        }
-        // --visual se conserva como alias de inicio, siempre en consola.
-        if (inicioVisual) sistema.mostrarMapaConsola(std::cout);
+        const std::string archivoMapa="mapa_alerta360.html";
+        bool mapaActivo=false;
+        auto actualizarMapa=[&]() {
+            std::string error;
+            if (guardarMapaVisual(sistema,archivoMapa,error)) return true;
+            std::cerr << "No se pudo actualizar el mapa: " << error << '\n';
+            return false;
+        };
+        auto mostrarMapa=[&]() {
+            if (!actualizarMapa()) return false;
+            mapaActivo=true;
+            std::cout << "Mapa UPSA: " << archivoMapa << ". Se actualiza con esta sesion.\n";
+            if (!abrirMapaVisual(archivoMapa)) std::cout << "Abra ese archivo con su navegador.\n";
+            return true;
+        };
+        if (soloMapa) return mostrarMapa()?0:1;
+        if (inicioVisual) mostrarMapa();
         try {
             bool seguir = true;
             while (seguir) {
@@ -102,10 +114,10 @@ int main(int argc, char* argv[]) {
                         std::cout << "\n--- Mas opciones ---\n"
                             "1 Buscar por ID\n2 Cambiar gravedad\n3 Deshacer gravedad\n"
                             "4 Asignar siguiente\n5 Resolver\n6 Cancelar\n7 Gestionar rutas\n"
-                            "8 Elegir lugar del catalogo\n9 Elegir referencia del plano\n0 Volver\n";
-                        const int extra=leerEntero("Opcion: ",0,9);
+                            "8 Elegir lugar del catalogo\n9 Elegir referencia del plano\n10 Ver esquema en consola\n0 Volver\n";
+                        const int extra=leerEntero("Opcion: ",0,10);
                         if (!extra) continue;
-                        const int acciones[]={0,8,3,4,5,6,7,10,12,13};
+                        const int acciones[]={0,8,3,4,5,6,7,10,12,13,14};
                         opcion=acciones[extra];
                     }
                 }
@@ -168,7 +180,8 @@ int main(int argc, char* argv[]) {
                     }
                     case 9: sistema.mostrarInformes(std::cout); break;
                     case 10: gestionarRutas(sistema.grafo()); break;
-                    case 11: {
+                    case 11: mostrarMapa(); break;
+                    case 14: {
                         sistema.mostrarMapaConsola(std::cout);
                         if (modoConsigna) break;
                         for (;;) {
@@ -210,10 +223,12 @@ int main(int argc, char* argv[]) {
                         break;
                     }
                 }
+                if (mapaActivo && opcion!=0 && opcion!=11) actualizarMapa();
             }
         } catch (const FinEntrada&) {
             std::cout << "\nFin de entrada; cierre seguro.\n";
         }
+        if (mapaActivo) actualizarMapa();
         sistema.cerrar(std::cout);
         return 0;
     } catch (const std::bad_alloc&) {

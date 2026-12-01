@@ -42,3 +42,8 @@ Version actual - 28/11/2026: asistencia para retirar el frontend HTML y las
 APIs de apertura de navegador, incorporar mapa ASCII por bloques con
 incidencias y consulta de aulas, adaptar la prueba T25 y documentar el flujo.
 Los apartados anteriores describen versiones historicas de la interfaz.
+
+01/12/2026: se recupero el mapa HTML simplificado con la imagen ORIGINAL
+de Postgrado UPSA incorporada en el ejecutable. La ilustracion generada con
+IA no se usa en esta vista. Se mantuvieron el registro de cuatro campos,
+las operaciones en consola y el esquema ASCII como alternativa.

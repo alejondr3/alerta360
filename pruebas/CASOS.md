@@ -70,3 +70,12 @@ campos se reproduce con `entrada_registro.txt`, sin argumentos; evidencia en
 T25 reemplaza la antigua prueba de archivo HTML: comprueba mapa vacio, conteos de activas, exclusión de canceladas, filtro por bloque, catalogo de aulas, reubicaciones y ausencia de modificaciones al consultar. Los casos JSON restantes comprueban serializacion de datos, independiente de la interfaz.
 
 `entrada_consola.txt` recorre registro de dos incidencias, mapa, aulas del bloque D, consulta por ID, bloque invalido, cancelacion y mapa actualizado. La salida real esta en `salida_consola.txt`. Los modos --mapa y --visual funcionan en consola; el cierre por EOF se verifica tambien dentro de las consultas del mapa.
+
+
+## Recuperacion de la imagen - 01/12/2026
+
+T32 comprueba archivo HTML con JPEG original, registro D-203, sustitucion de
+la instantanea, documento completo y errores de escritura sin perder datos.
+T25 conserva la cobertura del esquema opcional. entrada_consola.txt utiliza
+4 -> 10 para ese esquema; 3 abre el mapa con imagen. La suite actual tiene
+32 escenarios. Los apartados anteriores documentan versiones historicas.

@@ -1,5 +1,6 @@
 #include "SistemaAlerta360.h"
 #include "DatosJSON.h"
+#include "MapaVisual.h"
 #include "UbicacionesCampus.h"
 #include <chrono>
 #include <filesystem>
@@ -424,6 +425,34 @@ int ejecutarPruebas(std::ostream& out) {
         exigir(datos.str().find("\"ubicacion\":131")!=std::string::npos
             && catalogo.str().find("\"docente\":true")!=std::string::npos
             && x.validarConsistencia(),"Vista recibe el aula y su clasificacion docente",out);
+    });
+    prueba("T32", "Mapa con imagen original, actualizacion y errores de escritura", [&] {
+        namespace fs=std::filesystem;
+        const auto dir=fs::temp_directory_path()/("alerta360-foto-"+std::to_string(
+            std::chrono::steady_clock::now().time_since_epoch().count()));
+        fs::create_directory(dir);
+        try {
+            SistemaAlerta360 x;
+            std::string error;
+            const auto archivo=dir/"mapa.html";
+            exigir(guardarMapaVisual(x,archivo.string(),error),"Crea mapa vacio con imagen incorporada",out);
+            x.registrarAula("D","203",101,5,log);
+            exigir(guardarMapaVisual(x,archivo.string(),error),"Actualiza mapa con registro de cuatro campos",out);
+            std::ifstream entrada(archivo,std::ios::binary);
+            std::ostringstream contenido;contenido<<entrada.rdbuf();entrada.close();
+            const auto html=contenido.str();
+            exigir(html.find("data:image/jpeg;base64,/9j/")!=std::string::npos
+                && html.find("\"aula\":\"203\"")!=std::string::npos
+                && html.find("let layer='source'")!=std::string::npos
+                && html.find("</body></html>")!=std::string::npos
+                && html.find("imagen-limpia")==std::string::npos,
+                "JPEG original por defecto, aula y documento completo sin ilustracion generada",out);
+            exigir(!guardarMapaVisual(x,(dir/"no-existe"/"mapa.html").string(),error)
+                && !error.empty() && x.validarConsistencia(),"Error de escritura conserva los datos",out);
+            exigir(!guardarMapaVisual(x,dir.string(),error) && fs::is_directory(dir),
+                "Nunca sustituye una carpeta por el mapa",out);
+            fs::remove_all(dir);
+        } catch (...) {fs::remove_all(dir);throw;}
     });
     out << "\n=== Resumen: " << aprobadas << " aprobadas, " << fallidas << " fallidas ===\n";
     out << "\n--- Registro de operaciones y entradas de prueba ---\n" << log.str();
