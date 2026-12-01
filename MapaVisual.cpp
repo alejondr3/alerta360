@@ -47,9 +47,9 @@ bool guardarMapaVisual(const SistemaAlerta360& sistema, const std::string& archi
         out << "}</script>";
         // Fragmentos cortos para respetar el limite de literales de MSVC.
         static const char* const imagenCampus[] = {
-#include "MapaCampusImagen.inc"
+#include "MapaCampusLimpio.inc"
         };
-        out << "<script id=\"imagen-campus\" type=\"application/json\">{\"uri\":\"data:image/jpeg;base64,";
+        out << "<script id=\"imagen-campus\" type=\"application/json\">{\"uri\":\"data:image/png;base64,";
         for (const char* fragmento : imagenCampus) out << fragmento;
         out << "\"}</script>";
         out <<

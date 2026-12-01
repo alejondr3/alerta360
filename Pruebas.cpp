@@ -426,7 +426,7 @@ int ejecutarPruebas(std::ostream& out) {
             && catalogo.str().find("\"docente\":true")!=std::string::npos
             && x.validarConsistencia(),"Vista recibe el aula y su clasificacion docente",out);
     });
-    prueba("T32", "Mapa con imagen original, actualizacion y errores de escritura", [&] {
+    prueba("T32", "Mapa con imagen generada, actualizacion y errores de escritura", [&] {
         namespace fs=std::filesystem;
         const auto dir=fs::temp_directory_path()/("alerta360-foto-"+std::to_string(
             std::chrono::steady_clock::now().time_since_epoch().count()));
@@ -435,18 +435,18 @@ int ejecutarPruebas(std::ostream& out) {
             SistemaAlerta360 x;
             std::string error;
             const auto archivo=dir/"mapa.html";
-            exigir(guardarMapaVisual(x,archivo.string(),error),"Crea mapa vacio con imagen incorporada",out);
+            exigir(guardarMapaVisual(x,archivo.string(),error),"Crea mapa vacio con ilustracion incorporada",out);
             x.registrarAula("D","203",101,5,log);
             exigir(guardarMapaVisual(x,archivo.string(),error),"Actualiza mapa con registro de cuatro campos",out);
             std::ifstream entrada(archivo,std::ios::binary);
             std::ostringstream contenido;contenido<<entrada.rdbuf();entrada.close();
             const auto html=contenido.str();
-            exigir(html.find("data:image/jpeg;base64,/9j/")!=std::string::npos
+            exigir(html.find("data:image/png;base64,iVBORw0KGgo")!=std::string::npos
                 && html.find("\"aula\":\"203\"")!=std::string::npos
-                && html.find("let layer='source'")!=std::string::npos
+                && html.find("Ilustración generada del campus UPSA")!=std::string::npos
                 && html.find("</body></html>")!=std::string::npos
-                && html.find("imagen-limpia")==std::string::npos,
-                "JPEG original por defecto, aula y documento completo sin ilustracion generada",out);
+                && html.find("data:image/jpeg;base64,")==std::string::npos,
+                "PNG generado como fondo unico, aula y documento completo sin JPEG anterior",out);
             exigir(!guardarMapaVisual(x,(dir/"no-existe"/"mapa.html").string(),error)
                 && !error.empty() && x.validarConsistencia(),"Error de escritura conserva los datos",out);
             exigir(!guardarMapaVisual(x,dir.string(),error) && fs::is_directory(dir),

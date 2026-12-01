@@ -1,49 +1,20 @@
-Se utilizo asistencia de IA (OpenAI Codex) para interpretar la consigna de
-Alerta360, proponer la arquitectura, generar el codigo C++20, documentacion y
-pruebas, y compilar y ejecutar verificaciones en el entorno de desarrollo.
+ASISTENCIA DE IA - ALERTA360
 
-Actualizacion: se utilizo asistencia de IA para consultar el mapa interactivo
-oficial https://maps.upsa.edu.bo/ y extraer 205 ubicaciones a un catalogo JSON
-de referencia. No se generaron conexiones ni tiempos reales a partir del plano;
-el grafo obligatorio y el codigo ejecutable permanecen iguales.
+Se utilizo asistencia para implementar y revisar el modelo, las estructuras
+propias (lista, FIFO, BST, heap y pila), el grafo y Dijkstra, el coordinador,
+el menu, las validaciones, el mapa y la suite de 32 pruebas.
 
-Alcance generado: modelo, estructuras propias, grafo y Dijkstra, coordinacion,
-menu, suite automatica, datos de entrada y README. No se genero en esta entrega
-el informe institucional PDF ni se aportaron datos de integrantes o grupo.
+El catalogo de 205 lugares se obtuvo de maps.upsa.edu.bo; la copia docente
+verificada el 26/11/2026 incluye 122 espacios y 72 nombres con la palabra Aula.
+No se inventaron planos interiores ni tiempos peatonales reales.
 
-Modificaciones realizadas por el estudiante: completar con los cambios reales
-despues de revisar, comprender y adaptar el codigo. No se declaran revisiones
-o modificaciones del estudiante que aun no se hayan realizado.
+Se genero con image_gen la ilustracion campus-upsa-vista-limpia.png a partir
+del plano de Postgrado UPSA. Se usa como fondo de la interfaz. Su prompt,
+la imagen de origen y la procedencia se conservan en datos/.
 
-Publicacion en GitHub: asistencia para preparar README, .gitignore,
-.gitattributes, CMake, Makefile y workflow de compilacion/pruebas; ejecucion
-local con CMake/CTest y publicacion autorizada por el usuario.
+Se asistio en README, arquitectura, CMake, Makefile, GitHub Actions, pruebas
+y publicacion en el repositorio autorizado. Se retiraron recursos obsoletos
+y salidas regenerables para mantener una entrega clara.
 
-Mapa visual: asistencia para exportar una instantanea HTML desde C++, incluir
-el catalogo de 205 lugares, numerar areas, vincular ubicaciones, representar
-incidencias y rutas del grafo, y agregar pruebas de exportacion y seguridad.
-No se inventaron tiempos peatonales ni huellas de edificios del campus.
-
-Correccion del mapa: se incorporo sin editar la foto oficial de Postgrado UPSA,
-se conservaron las 36 referencias impresas, se agregaron zoom y opcion 13,
-y se verifico que el JPEG exportado coincide byte por byte con el original.
-
-Registro simplificado: asistencia para reducir la entrada a bloque, aula, ID y
-gravedad, clasificar en la cola sin preguntas adicionales y actualizar pruebas.
-Se conserva --consigna para el flujo original. No se reemplazo el mapa ni se
-inventaron conexiones para los nuevos bloques.
-
-Vista con aulas: se genero una ilustracion derivada del plano real con image_gen
-y se mantuvo el original para comparar. Las aulas, plantas y conteos provienen
-del catalogo oficial verificado; no se inventaron interiores. Se agregaron
-reconocimiento automatico, filtros por bloque/planta y dos pruebas.
-
-Version actual - 28/11/2026: asistencia para retirar el frontend HTML y las
-APIs de apertura de navegador, incorporar mapa ASCII por bloques con
-incidencias y consulta de aulas, adaptar la prueba T25 y documentar el flujo.
-Los apartados anteriores describen versiones historicas de la interfaz.
-
-01/12/2026: se recupero el mapa HTML simplificado con la imagen ORIGINAL
-de Postgrado UPSA incorporada en el ejecutable. La ilustracion generada con
-IA no se usa en esta vista. Se mantuvieron el registro de cuatro campos,
-las operaciones en consola y el esquema ASCII como alternativa.
+El estudiante debe revisar, comprender y adaptar el codigo antes de su
+defensa. No se declaran cambios personales ni revisiones que no consten.

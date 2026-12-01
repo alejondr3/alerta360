@@ -4,6 +4,8 @@
 /alerta360_asan
 /mapa_alerta360.html
 /mapa_alerta360.html.tmp
+/pruebas/salida_*.txt
+/pruebas/resultados.txt
 *.exe
 *.o
 *.obj

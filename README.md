@@ -1,12 +1,12 @@
 # Alerta360
 
-**Incidencias del campus UPSA, con registro simple y mapa sobre la imagen original.**
+**Incidencias del campus UPSA, con registro simple y mapa sobre la imagen generada.**
 
 [![Compilación y pruebas](https://github.com/alejondr3/alerta360/actions/workflows/ci.yml/badge.svg)](https://github.com/alejondr3/alerta360/actions/workflows/ci.yml)
 ![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C)
 ![Pruebas](https://img.shields.io/badge/escenarios-32-165c46)
 
-Registrá un problema con **bloque, aula, ID y gravedad**, consultá su ubicación sobre la **imagen original publicada por Postgrado UPSA** y administrá su atención por prioridad. El registro y las operaciones se hacen en consola; el mapa se abre en el navegador. Funciona sin servidor ni conexión a Internet, con la imagen incorporada en el ejecutable.
+Registrá un problema con **bloque, aula, ID y gravedad**, consultá su ubicación sobre la **imagen generada basada en el plano de Postgrado UPSA** y administrá su atención por prioridad. El registro y las operaciones se hacen en consola; el mapa se abre en el navegador. Funciona sin servidor ni conexión a Internet, con la imagen incorporada en el ejecutable.
 
 ## Inicio rápido
 
@@ -53,11 +53,11 @@ Gravedad (1-5): 5
 
 ## Mapa de la UPSA con imagen
 
-![Imagen original del campus UPSA](datos/campus-upsa.jpeg)
+![Imagen generada del campus UPSA](datos/campus-upsa-vista-limpia.png)
 
-La opción **3** abre `mapa_alerta360.html` en el navegador con la imagen original, sus referencias numeradas y las incidencias de la sesión. La pantalla principal tiene dos selectores, **Bloque** y **Aula**, el mapa y la lista de incidencias. Al seleccionar un reporte se muestra su gravedad, estado y ubicación. **Limpiar** quita la selección; los botones **+**, **−** y **Ver todo** permiten navegar el plano.
+La opción **3** abre `mapa_alerta360.html` en el navegador con la imagen generada, sus referencias numeradas y las incidencias de la sesión. La pantalla principal tiene dos selectores, **Bloque** y **Aula**, el mapa y la lista de incidencias. Al seleccionar un reporte se muestra su gravedad, estado y ubicación. **Limpiar** quita la selección; los botones **+**, **−** y **Ver todo** permiten navegar el plano.
 
-El JPEG original está incorporado y conserva sus marcas y referencias. La vista actual no utiliza la ilustración generada con IA. Las aulas se reconocen por el catálogo; sus marcadores indican una ubicación **aproximada por bloque**, sin inventar planos interiores. Los lugares sin posición verificada mantienen su información en el listado.
+La ilustración generada con IA es el único fondo incorporado en el ejecutable y funciona sin Internet. La imagen original de Postgrado UPSA se conserva en `datos/` como fuente de referencia. Las aulas se reconocen por el catálogo; sus marcadores indican una ubicación **aproximada por bloque**, sin inventar planos interiores. Los lugares sin posición verificada mantienen su información en el listado.
 
 La consola actualiza el archivo del mapa después de cada operación mientras el mapa esté activo. El navegador lo recarga cuando no se está interactuando. El panel **Más opciones**, cerrado al iniciar, reúne filtros, búsqueda del catálogo, plantas y el grafo académico.
 
@@ -77,7 +77,7 @@ La consola actualiza el archivo del mapa después de cada operación mientras el
 | **6** | Cancelar una recibida o pendiente. |
 | **7** | Gestionar costos, cierres y restauraciones de rutas. |
 | **8** | Vincular un lugar del catálogo; ingresar **206** para listar los lugares en consola. |
-| **9** | Vincular una referencia numerada de la imagen original. |
+| **9** | Vincular una referencia numerada de la imagen generada. |
 | **10** | Consultar el esquema por bloques en consola. |
 | **0** | Volver. |
 
@@ -102,7 +102,7 @@ Por ejemplo, **D-203** figura como **Laboratorio de Redes · 2da. Planta**. Un a
 | Pila LIFO | Historial de cambios de gravedad. |
 | Grafo ponderado y Dijkstra | Rutas mínimas sobre los ocho nodos académicos. |
 
-`main.cpp` gestiona las entradas. `SistemaAlerta360` coordina las operaciones; `MapaVisual` genera la vista sobre la imagen original y `MapaConsola` conserva el esquema de texto como alternativa. `UbicacionesCampus` contiene el catálogo. `DatosJSON` conserva la serialización de datos para la vista del mapa y las verificaciones.
+`main.cpp` gestiona las entradas. `SistemaAlerta360` coordina las operaciones; `MapaVisual` genera la vista sobre la imagen generada y `MapaConsola` conserva el esquema de texto como alternativa. `UbicacionesCampus` contiene el catálogo. `DatosJSON` conserva la serialización de datos para la vista del mapa y las verificaciones.
 
 El grafo académico parte de **0 · Central de soporte** y conserva las zonas y pesos de la consigna. Las rutas de control cuestan 8 minutos hacia la zona 3 y 13 hacia la zona 7. Sus pesos no representan mediciones reales sobre el campus.
 
@@ -113,7 +113,7 @@ El grafo académico parte de **0 · Central de soporte** y conserva las zonas y 
 | Argumento | Resultado |
 | :--- | :--- |
 | Sin argumentos | Menú principal en consola. |
-| `--mapa` | Genera y abre un mapa vacío con la imagen original, y termina. |
+| `--mapa` | Genera y abre un mapa vacío con la imagen generada, y termina. |
 | `--visual` | Abre el mapa con imagen al iniciar y continúa con la consola. |
 | `--consigna` | Registro y menú académico originales; opción **11** abre el mapa con imagen. |
 | `--pruebas` | Ejecuta los 32 escenarios automáticos y devuelve 0 si pasan. |
@@ -130,7 +130,7 @@ En `--consigna`, las opciones son: 1 registrar, 2 clasificar, 3 cambiar gravedad
 === Resumen: 32 aprobadas, 0 fallidas ===
 ```
 
-La suite verifica prioridad, cancelaciones, estructuras, Dijkstra, validaciones, catálogo y mapa de consola. El caso **T25** comprueba el esquema de consola y la consulta sin cambios de datos. **T32** verifica la imagen original incorporada, la actualización del archivo y el manejo seguro de errores de escritura. GitHub Actions compila y ejecuta las pruebas en Linux y Windows; Linux también utiliza AddressSanitizer y UndefinedBehaviorSanitizer.
+La suite verifica prioridad, cancelaciones, estructuras, Dijkstra, validaciones, catálogo y mapa de consola. El caso **T25** comprueba el esquema de consola y la consulta sin cambios de datos. **T32** verifica la imagen generada incorporada, la actualización del archivo y el manejo seguro de errores de escritura. GitHub Actions compila y ejecuta las pruebas en Linux y Windows; Linux también utiliza AddressSanitizer y UndefinedBehaviorSanitizer.
 
 Para reproducir una sesión completa en PowerShell:
 
@@ -139,10 +139,21 @@ Get-Content pruebas/entrada_consola.txt | ./alerta360.exe
 Get-Content pruebas/entrada_aceptacion.txt | ./alerta360.exe --consigna
 ```
 
-[Casos](pruebas/CASOS.md) · [Resultados](pruebas/resultados.txt) · [Sesión de consola](pruebas/salida_consola.txt) · [Verificación](pruebas/VERIFICACION.txt)
+[Casos y entradas reproducibles](pruebas/CASOS.md) · [Verificación](pruebas/VERIFICACION.txt) · [Resultados de CI](https://github.com/alejondr3/alerta360/actions)
 
 ## Alcance
 
-Las incidencias permanecen en memoria hasta cerrar la aplicación. El programa libera las estructuras al salir o recibir fin de entrada. `mapa_alerta360.html` conserva una instantánea visual; no recupera la sesión al reiniciar. Cada sesión visual debe usar su propia carpeta para evitar compartir el archivo generado. Las imágenes y capturas de versiones anteriores conservadas en el repositorio son referencias históricas; la base actual es `datos/campus-upsa.jpeg`.
+Las incidencias permanecen en memoria hasta cerrar la aplicación. El programa libera las estructuras al salir o recibir fin de entrada. `mapa_alerta360.html` conserva una instantánea visual; no recupera la sesión al reiniciar. Cada sesión visual debe usar su propia carpeta para evitar compartir el archivo generado. El fondo actual es `datos/campus-upsa-vista-limpia.png`. Se retiraron capturas antiguas, salidas de prueba regenerables y recursos de interfaz sin uso.
 
 Proyecto académico de Estructuras de Datos, UPSA. No es un producto oficial de la universidad. La asistencia de IA se declara en [uso_IA.txt](uso_IA.txt).
+
+
+## Archivos del proyecto
+
+- **Código:** archivos `.cpp`, `.h` y `.inc` en la raíz. El `.inc` de la imagen permite abrir el mapa sin depender de archivos externos.
+- **datos/**: ilustración utilizada, imagen de origen, catálogo y procedencia.
+- **pruebas/**: casos, entradas reproducibles y resumen de verificación. Los resultados completos se generan con `--pruebas` o se consultan en CI.
+- **docs/**: arquitectura y ejemplo del esquema opcional.
+- **CMakeLists.txt, Makefile y .github/**: compilación y verificaciones automáticas.
+
+El ejecutable local de Windows se llama **alerta360.exe**. Los binarios y el HTML de sesión se excluyen de GitHub; no se necesita un segundo ejecutable con sufijo `actualizado`.

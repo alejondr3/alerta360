@@ -21,7 +21,7 @@ Ejemplos verificados:
 Este archivo es una referencia de ubicaciones, no una red de rutas peatonales.
 En el catalogo extraido no se encontraron aristas, minutos de recorrido ni una
 escala de distancia verificada. Los valores `map` se conservan sin convertirlos
-a coordenadas GPS, metros o minutos. No se descargaron las imagenes del plano.
+a coordenadas GPS, metros o minutos. El origen y la ilustracion usada se documentan por separado en FUENTE_PLANO.md.
 
 El programa sigue usando las ocho zonas y los costos obligatorios del PDF:
 cambiar sus nombres o pesos por lugares del campus real alteraria las pruebas
@@ -34,7 +34,7 @@ visual no necesita cargar este JSON ni conectarse a internet. Las posiciones
 se convierten al espacio del dibujo con el mismo extent TILE_PIXELS que publica
 la aplicacion oficial: [-20037508.342789244, -20037508.342789244,
 20037508.342789244, 20037508.342789244]. No se interpretan como GPS o metros.
-La vista actual usa la foto completa de Postgrado UPSA (ver FUENTE_PLANO.md).
+La vista actual usa la ilustracion generada a partir del plano de Postgrado UPSA (ver FUENTE_PLANO.md).
 Sus 36 referencias se ubican mediante anclajes en pixeles de esa imagen;
 las coordenadas del catalogo interactivo no se proyectan directamente sobre
 la foto porque son sistemas distintos. Las correspondencias nominales

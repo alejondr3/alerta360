@@ -96,9 +96,9 @@ la pila de llamadas. Su destructor es iterativo.
 ## Vista visual y exportación
 
 La consola conserva la lógica de negocio. `MapaVisual.cpp` exporta una instantánea
-HTML autosuficiente con JSON escapado y la foto oficial incorporada.
-`MapaPlantilla.inc` contiene la interfaz; `MapaCampusImagen.inc`, los fragmentos
-base64 del JPEG original. No se requiere un servidor ni se abre un puerto.
+HTML autosuficiente con JSON escapado y la ilustracion generada incorporada.
+`MapaPlantilla.inc` contiene la interfaz; `MapaCampusLimpio.inc`, los fragmentos
+base64 del PNG generado. No se requiere un servidor ni se abre un puerto.
 
 Las referencias de la foto (1–36), los ID del catálogo (1–205) y los nodos del
 grafo (0–7) son identificadores independientes. Una incidencia puede vincularse
@@ -145,8 +145,7 @@ bloque indicado. El alta vincula el ID del catalogo sin modificar el grafo.
 La interfaz filtra por bloque y planta y presenta tarjetas de espacios; no
 reconstruye habitaciones o pasillos interiores a partir de la foto exterior.
 
-El fondo original permanece incorporado y se agrega una ilustracion IA
-limpiada a partir de esa imagen. Los anclajes de bloque son aproximados, no
+El fondo incorporado es la ilustracion IA generada a partir del plano original. Los anclajes de bloque son aproximados, no
 coordenadas de aula. La seleccion del catalogo no equivale a una medicion
 geografica y no produce tiempos de recorrido reales.
 
@@ -160,8 +159,8 @@ Una ubicacion del catalogo elegida explicitamente prevalece sobre el bloque ingr
 El menu normal tiene cuatro opciones y un submenu; `--consigna` conserva la numeracion academica. Los caracteres del esquema son ASCII y los nombres del catalogo se imprimen en UTF-8.
 
 
-## Mapa con imagen original - 01/12/2026
+## Fondo y actualizacion del mapa
 
-`MapaVisual` genera un HTML autosuficiente con el JPEG original de Postgrado UPSA incorporado. `MapaPlantilla.inc` presenta bloque, aula, incidencias y un panel avanzado cerrado. `DatosJSON` se comparte con los exportadores; su funcion de escape tiene una sola definicion. El JPEG se divide en literales cortos para mantener compatibilidad con MSVC. No se incorpora la imagen generada con IA.
+`MapaVisual` incorpora exclusivamente `MapaCampusLimpio.inc`, que codifica el PNG `datos/campus-upsa-vista-limpia.png` en literales cortos compatibles con MSVC. La imagen original se mantiene como fuente en datos, fuera del ejecutable. La plantilla presenta bloques, aulas e incidencias sobre la ilustracion, con controles avanzados plegados.
 
-La opcion 3 (11 en --consigna) activa el mapa y abre el navegador; las operaciones siguientes regeneran el archivo de forma atomica. --visual activa ese flujo al iniciar. La opcion 4 -> 10 conserva el mapa de texto. El esquema de consola descrito arriba sigue siendo de solo lectura. El mapa y sus consultas no cambian zonas ni rutas del grafo.
+La opcion 3 (11 con --consigna) abre el mapa; las operaciones siguientes actualizan el HTML de forma atomica. --visual abre esa vista al iniciar. El esquema de texto permanece como opcion 4 -> 10. Los datos de ubicacion no alteran las rutas del grafo.
