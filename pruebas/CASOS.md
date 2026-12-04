@@ -44,3 +44,8 @@ La suite incluye 32 escenarios y se ejecuta con `./alerta360 --pruebas` o CTest.
 Entradas disponibles: `entrada_registro.txt`, `entrada_aulas.txt` y `entrada_invalidas.txt`. Se reproducen sin argumentos, por ejemplo: `Get-Content pruebas/entrada_registro.txt | ./alerta360.exe`. No abren el navegador.
 
 Los antiguos casos de aceptacion, rutas y operaciones avanzadas siguen cubiertos en `Pruebas.cpp`; las entradas que dependian de menus retirados fueron eliminadas. T25 verifica el renderizador de texto del nucleo; T32 verifica el mapa con imagen generada y la escritura segura del HTML.
+
+
+## Sincronizacion del mapa
+
+T32 comprueba que publicar una nueva incidencia deja el HTML byte por byte intacto y actualiza el archivo ligero sin imagenes. Tambien verifica cancelacion y cierre de sesion. `node pruebas/verificar_sincronizacion.cjs` ejecuta el sincronizador real en un entorno de prueba y comprueba actualizacion sin recarga, consultas seriales, reintentos, preservacion de desplazamientos y foco, datos identicos y cierre. No necesita abrir el navegador.

@@ -5,6 +5,7 @@
 #include <filesystem>
 #include <fstream>
 #include <ostream>
+#include <stdexcept>
 #ifdef _WIN32
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -26,6 +27,33 @@ struct LimpiezaTemporal {
         std::filesystem::remove(ruta,ignorado);
     }
 };
+void reemplazarArchivo(const std::filesystem::path& temporal, const std::filesystem::path& destino) {
+#ifdef _WIN32
+    if (!MoveFileExW(temporal.c_str(),destino.c_str(),MOVEFILE_REPLACE_EXISTING))
+        throw std::runtime_error("No se pudo reemplazar el archivo del mapa.");
+#else
+    std::filesystem::rename(temporal,destino);
+#endif
+}
+}
+
+bool guardarActualizacionMapa(const SistemaAlerta360& sistema, const std::string& archivo,
+                             std::string& error, bool sesionActiva) {
+    try {
+        auto destino=std::filesystem::path{std::u8string(archivo.begin(),archivo.end())};
+        destino += ".datos.js";
+        auto temporal=destino;temporal += ".tmp";
+        const LimpiezaTemporal limpieza{temporal};
+        std::ofstream out(temporal,std::ios::binary|std::ios::trunc);
+        if (!out) throw std::runtime_error("No se pudieron publicar los datos del mapa.");
+        out << "window.actualizarAlerta360({\"activa\":" << (sesionActiva?"true":"false") << ",\"sistema\":";
+        sistema.exportarDatosMapa(out);
+        out << "});\n";
+        out.close();
+        if (!out) throw std::runtime_error("No se pudo completar la actualizacion del mapa.");
+        reemplazarArchivo(temporal,destino);
+        error.clear();return true;
+    } catch (const std::exception& e) {error=e.what();return false;}
 }
 
 bool guardarMapaVisual(const SistemaAlerta360& sistema, const std::string& archivo, std::string& error) {
@@ -58,18 +86,8 @@ bool guardarMapaVisual(const SistemaAlerta360& sistema, const std::string& archi
         out << "</body></html>";
         out.close();
         if (!out) { error = "No se pudo completar la escritura del mapa."; return false; }
-#ifdef _WIN32
-        if (!MoveFileExW(temporal.c_str(), destino.c_str(), MOVEFILE_REPLACE_EXISTING)) {
-            error = "No se pudo reemplazar el archivo del mapa.";
-            std::error_code ignorado;
-            std::filesystem::remove(temporal, ignorado);
-            return false;
-        }
-#else
-        std::filesystem::rename(temporal, destino);
-#endif
-        error.clear();
-        return true;
+        reemplazarArchivo(temporal,destino);
+        return guardarActualizacionMapa(sistema,archivo,error);
     } catch (const std::exception& e) { error = e.what(); return false; }
 }
 bool abrirMapaVisual(const std::string& archivo) {

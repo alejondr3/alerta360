@@ -8,7 +8,8 @@ R"MAPA(
 <span id="map-title" hidden></span><span id="map-subtitle" hidden></span><span id="total" hidden></span>
 <script>
 'use strict';
-const DATA=JSON.parse(document.getElementById('datos').textContent), S=DATA.sistema, places=DATA.campus;
+const DATA=JSON.parse(document.getElementById('datos').textContent), places=DATA.campus;
+let S=DATA.sistema, sesionActiva=null;
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const active=i=>!['RESUELTA','CANCELADA'].includes(i.estado);
 const pmap=new Map(places.map(p=>[p.id,p]));
@@ -70,7 +71,7 @@ return anchor?{x:anchor[0],y:anchor[1],reference:null,approx:true,label:p.bloque
 }
 function incidentPhotoPoint(i){const r=byReference.get(i?.referenciaPlano);if(r)return {x:r.x,y:r.y,reference:r.n,approx:false};const mapped=photoPoint(pmap.get(i?.ubicacion));if(mapped)return mapped;const b=campusBlocks.find(b=>b.key===blockKey(i?.bloque));return b?{x:b.x,y:b.y,reference:null,approx:true,label:b.name}:null;}
 function incidentPhotoName(i){return byReference.get(i.referenciaPlano)?.name||pmap.get(i.ubicacion)?.nombre||(i.bloque?'Bloque '+i.bloque+' · Aula '+i.aula:'Sin ubicación');}
-let zoom=1,scrollX=0,scrollY=0,overMap=false,lastInteraction=Date.now();document.addEventListener('pointerdown',()=>lastInteraction=Date.now());document.addEventListener('keydown',()=>lastInteraction=Date.now());
+let zoom=1,scrollX=0,scrollY=0;
 let mode='campus', selected=0, placeId=0, zone=0;
 try {const saved=JSON.parse(localStorage.getItem('alerta360-generada')||'{}');mode=saved.mode==='grafo'?'grafo':'campus';selected=Number(saved.selected)||0;placeId=Number(saved.placeId)||0;zone=Number(saved.zone)||0;$('state').value=saved.state||'activas';roomBlock=saved.roomBlock||'A';roomFloor=saved.roomFloor||'todas';fullMap=!!saved.fullMap;zoom=Math.max(1,Math.min(4,Number(saved.zoom)||1));scrollX=Number(saved.scrollX)||0;scrollY=Number(saved.scrollY)||0;$('more').open=!!saved.moreOpen;}catch{}
 const save=()=>{try{localStorage.setItem('alerta360-generada',JSON.stringify({moreOpen:$('more').open,mode,selected,placeId,zone,roomBlock,roomFloor,fullMap,state:$('state').value,zoom,scrollX:$('map-viewport').scrollLeft,scrollY:$('map-viewport').scrollTop}));}catch{}};
@@ -119,7 +120,7 @@ if(!visible.length){const msg=document.createElement('p');msg.className='empty';
 function render(){
 $('campus').setAttribute('aria-pressed',mode==='campus');$('grafo').setAttribute('aria-pressed',mode==='grafo');$('map').replaceChildren();$('zones').replaceChildren();placed=[];markerScale=Math.max(1,1120/$('map').clientWidth);
 const filtered=S.incidencias.filter(i=>$('state').value==='todas'||($('state').value==='activas'?active(i):i.estado===$('state').value));
-$('sync').textContent=S.incidencias.length&&S.incidencias.every(i=>i.descripcion.startsWith('DEMO:'))?'Demostración · incidencias de ejemplo':'Datos de tu sesión de consola';$('total').textContent=S.incidencias.filter(active).length+' activas';$('count').textContent='('+filtered.length+')';$('incidents').replaceChildren();
+$('sync').textContent=sesionActiva===null?'Conectando con la consola…':sesionActiva?'Actualización automática':'Sesión cerrada';$('total').textContent=S.incidencias.filter(active).length+' activas';$('count').textContent='('+filtered.length+')';$('incidents').replaceChildren();
 filtered.forEach(i=>{const b=document.createElement('button');b.className='incident';b.setAttribute('aria-pressed',selected===i.id);const title=document.createElement('strong');title.textContent=i.bloque?'Bloque '+i.bloque+' · Aula '+i.aula:'#'+i.id+' · '+incidentPhotoName(i);const sub=document.createElement('div');sub.className='muted';sub.textContent='#'+i.id+' · Gravedad '+(i.gravedad||'—');b.append(title,sub);b.onclick=()=>{selected=i.id;placeId=i.ubicacion;zone=i.referenciaPlano||0;const room=pmap.get(i.ubicacion);if(room?.docente){roomBlock=blockKey(room.bloque);roomFloor=room.planta;}save();render();if(mode==='campus')focusPoint(incidentPhotoPoint(i));};$('incidents').append(b);});
 if(!filtered.length){const e=document.createElement('p');e.className='empty';e.textContent='No hay incidencias en este filtro.';$('incidents').append(e);}
 const current=S.incidencias.find(i=>i.id===selected);
@@ -149,15 +150,42 @@ function applyZoom(){const width=$('map-viewport').clientWidth;$('map').style.wi
 function changeZoom(value){zoom=Math.max(1,Math.min(4,value));save();render();}
 function focusPoint(p){if(!p||mode!=='campus')return;const v=$('map-viewport'),view=$('map').viewBox.baseVal,scale=$('map').clientWidth/view.width;v.scrollLeft=(p.x-view.x)*scale-v.clientWidth/2;v.scrollTop=(p.y-view.y)*scale-v.clientHeight/2;save();}
 function zoneButton(n,name,fn){const b=document.createElement('button');const number=document.createElement('b');number.textContent=n;b.append(number,document.createTextNode(name));b.onclick=fn;$('zones').append(b);}
-$('zoom-in').onclick=()=>changeZoom(zoom+.5);$('zoom-out').onclick=()=>changeZoom(zoom-.5);$('fit').onclick=()=>{fullMap=true;zoom=1;scrollX=scrollY=0;save();render();$('map-viewport').scrollTo(0,0);};$('map-viewport').addEventListener('pointerenter',()=>overMap=true);$('map-viewport').addEventListener('pointerleave',()=>{overMap=false;save();});
+$('zoom-in').onclick=()=>changeZoom(zoom+.5);$('zoom-out').onclick=()=>changeZoom(zoom-.5);$('fit').onclick=()=>{fullMap=true;zoom=1;scrollX=scrollY=0;save();render();$('map-viewport').scrollTo(0,0);};
 $('room-block').onchange=e=>{roomBlock=e.target.value;roomFloor='todas';selected=0;placeId=0;zone=0;$('room-query').value='';save();render();focusPoint(campusBlocks.find(b=>b.key===roomBlock));};$('room-floor').onchange=e=>{roomFloor=e.target.value;save();render();};$('room-query').oninput=renderRooms;
 $('room-choice').onchange=e=>{const room=pmap.get(Number(e.target.value));if(room)selectRoom(room);else{placeId=0;selected=0;save();render();}};$('clear').onclick=()=>{selected=0;placeId=0;zone=0;roomFloor='todas';$('room-query').value='';save();render();};$('more').addEventListener('toggle',()=>save());
-$('campus').onclick=()=>{mode='campus';save();render();};$('grafo').onclick=()=>{mode='grafo';save();render();};$('refresh').onclick=()=>locationReload();
-function locationReload(){save();window.location.reload();}
+$('campus').onclick=()=>{mode='campus';save();render();};$('grafo').onclick=()=>{mode='grafo';save();render();};$('refresh').onclick=()=>consultarDatos();
 $('state').onchange=()=>{save();render();};$('search').oninput=renderLocations;$('locations').onchange=e=>choosePlace(e.target.value);
 window.addEventListener('resize',()=>render());
 render();$('map-viewport').scrollTo(scrollX,scrollY);
-// Archivo local autosuficiente. La consola reescribe la instantanea tras cada operacion.
-setInterval(()=>{if(document.visibilityState==='visible'&&!overMap&&Date.now()-lastInteraction>8000&&document.activeElement?.tagName!=='INPUT'&&document.activeElement?.tagName!=='SELECT')locationReload();},8000);
+// Actualiza solo los datos. Un script local evita las restricciones de fetch sobre file://.
+let firmaDatos=JSON.stringify(S), consultaPendiente=false, temporizador;
+window.actualizarAlerta360=paquete=>{
+    if(!paquete || typeof paquete.activa!=='boolean' || !Array.isArray(paquete.sistema?.incidencias))return;
+    const firma=JSON.stringify(paquete.sistema);
+    $('sync').textContent=paquete.activa?'Actualización automática':'Sesión cerrada';
+    if(firma===firmaDatos && sesionActiva===paquete.activa)return;
+    const foco=document.activeElement, inicio=foco?.selectionStart, fin=foco?.selectionEnd;
+    const desplazamientos=['map-viewport','incidents','room-grid','zones'].map(id=>({id,x:$(id).scrollLeft,y:$(id).scrollTop}));
+    S=paquete.sistema;firmaDatos=firma;sesionActiva=paquete.activa;
+    render();
+    desplazamientos.forEach(p=>$(p.id).scrollTo(p.x,p.y));
+    if(foco?.isConnected){foco.focus({preventScroll:true});if(typeof inicio==='number'&&typeof foco.setSelectionRange==='function')foco.setSelectionRange(inicio,fin);}
+};
+function consultarDatos(){
+    if(consultaPendiente)return;
+    clearTimeout(temporizador);consultaPendiente=true;
+    const url=new URL(window.location.href);url.pathname+='.datos.js';url.hash='';url.search='';url.searchParams.set('_',Date.now());
+    const script=document.createElement('script');script.src=url.href;
+    let terminado=false;
+    const terminar=error=>{
+        if(terminado)return;terminado=true;clearTimeout(limite);script.remove();consultaPendiente=false;
+        if(error)$('sync').textContent='Esperando datos de la consola…';
+        temporizador=setTimeout(consultarDatos,750);
+    };
+    const limite=setTimeout(()=>terminar(true),4000);
+    script.onload=()=>terminar(false);script.onerror=()=>terminar(true);
+    document.head.append(script);
+}
+consultarDatos();
 </script>
 )MAPA"

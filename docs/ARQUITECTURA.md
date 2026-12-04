@@ -107,9 +107,7 @@ La posición visual no modifica los cálculos de Dijkstra.
 
 ## Costos de la vista opcional
 
-Con el mapa activo, cada operación también regenera el HTML. Esa escritura
-recorre las n incidencias e incorpora la imagen y el catálogo, cuyos tamaños
-son fijos en esta versión. Las complejidades de las estructuras de la tabla
+El HTML incorpora imagen y catalogo al abrir el mapa. Las operaciones posteriores solo publican el estado JSON como script local, con reemplazo atomico. Esa escritura recorre las n incidencias, sin volver a incorporar imagen ni catalogo. Las complejidades de las estructuras de la tabla
 anterior describen el núcleo; la exportación agrega O(n + B) tiempo y tamaño
 de salida, con B correspondiente a los recursos incorporados.
 
@@ -168,3 +166,12 @@ La opcion 3 abre el mapa; registrar o cancelar con el mapa activo actualiza el H
 ## Consola de cinco opciones
 
 El menu ofrece registrar, listar, abrir mapa, cancelar y salir. No existe un submenu de operaciones ni un modo de menu academico separado. La lista simple recorre la lista propietaria sin modificarla; cada linea muestra ID, bloque, aula, gravedad y estado. El alta y la cancelacion mantienen las reglas del coordinador. Las operaciones adicionales de las estructuras siguen disponibles en el nucleo y se comprueban en las 32 pruebas.
+
+
+## Sincronizacion sin recarga
+
+`guardarActualizacionMapa` genera el archivo hermano `.html.datos.js` con estado de sesion y datos del sistema. Los datos se escapan con el serializador existente; se escribe primero un temporal y se reemplaza atomicamente. No hay un servidor ni lecturas de las estructuras desde otro hilo.
+
+La pagina carga ese script local cada 750 ms con una URL sin cache. Esto funciona con archivos locales sin usar fetch. El callback valida el paquete y solo redibuja si cambio el estado. Conserva las variables de zoom, seleccion y filtros, y restaura desplazamientos y foco. Las consultas son seriales, tienen limite de espera y reintentan los errores. El cierre normal publica activa=false antes de liberar los registros; la pagina conserva los datos finales. El boton Actualizar tambien consulta datos, sin recargar HTML.
+
+La exportacion completa cuesta O(n+B), con B imagen y catalogo; la actualizacion posterior cuesta O(n) respecto del numero de registros y su texto. No se repite la exportacion de la imagen en cada operacion.

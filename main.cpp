@@ -66,18 +66,26 @@ int main(int argc, char* argv[]) {
         bool mapaActivo=false;
         auto actualizarMapa=[&]() {
             std::string error;
-            if (guardarMapaVisual(sistema,archivoMapa,error)) return true;
+            if (guardarActualizacionMapa(sistema,archivoMapa,error)) return true;
             std::cerr << "No se pudo actualizar el mapa: " << error << '\n';
             return false;
         };
         auto mostrarMapa=[&]() {
-            if (!actualizarMapa()) return false;
+            std::string error;
+            if (!guardarMapaVisual(sistema,archivoMapa,error)) {
+                std::cerr << "No se pudo abrir el mapa: " << error << '\n';
+                return false;
+            }
             mapaActivo=true;
             if (!abrirMapaVisual(archivoMapa)) std::cout << "Abra " << archivoMapa << " con su navegador.\n";
             else std::cout << "Mapa abierto.\n";
             return true;
         };
-        if (soloMapa) return mostrarMapa()?0:1;
+        if (soloMapa) {
+            if (!mostrarMapa()) return 1;
+            std::string error;
+            return guardarActualizacionMapa(sistema,archivoMapa,error,false)?0:1;
+        }
         if (inicioVisual) mostrarMapa();
         try {
             for (;;) {
@@ -106,6 +114,10 @@ int main(int argc, char* argv[]) {
             std::cout << "\nFin de entrada.\n";
         }
         std::ostringstream cierre;
+        if (mapaActivo) {
+            std::string error;
+            if (!guardarActualizacionMapa(sistema,archivoMapa,error,false)) std::cerr << error << '\n';
+        }
         sistema.cerrar(cierre);
         std::cout << "Hasta luego.\n";
         return 0;

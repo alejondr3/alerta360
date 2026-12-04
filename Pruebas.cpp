@@ -447,6 +447,21 @@ int ejecutarPruebas(std::ostream& out) {
                 && html.find("</body></html>")!=std::string::npos
                 && html.find("data:image/jpeg;base64,")==std::string::npos,
                 "PNG generado como fondo unico, aula y documento completo sin JPEG anterior",out);
+            x.registrarAula("A","108",102,3,log);
+            exigir(guardarActualizacionMapa(x,archivo.string(),error),"Publica nueva incidencia sin reescribir HTML",out);
+            std::ifstream pagina(archivo,std::ios::binary);std::ostringstream igual;igual<<pagina.rdbuf();pagina.close();
+            std::ifstream datos(archivo.string()+".datos.js",std::ios::binary);std::ostringstream actual;actual<<datos.rdbuf();datos.close();
+            exigir(igual.str()==html && actual.str().find("\"id\":102")!=std::string::npos
+                && actual.str().find("window.actualizarAlerta360(")!=std::string::npos
+                && actual.str().find("data:image/")==std::string::npos,
+                "HTML intacto y datos ligeros con la nueva incidencia",out);
+            x.cancelar(102,log);
+            exigir(guardarActualizacionMapa(x,archivo.string(),error,false),"Publica cancelacion y cierre de sesion",out);
+            std::ifstream finalDatos(archivo.string()+".datos.js",std::ios::binary);std::ostringstream finalTexto;finalTexto<<finalDatos.rdbuf();finalDatos.close();
+            exigir(finalTexto.str().find("\"activa\":false")!=std::string::npos
+                && finalTexto.str().find("CANCELADA")!=std::string::npos
+                && html.find("window.location.reload")==std::string::npos,
+                "Informa cierre y cancelacion sin recargar la pagina",out);
             exigir(!guardarMapaVisual(x,(dir/"no-existe"/"mapa.html").string(),error)
                 && !error.empty() && x.validarConsistencia(),"Error de escritura conserva los datos",out);
             exigir(!guardarMapaVisual(x,dir.string(),error) && fs::is_directory(dir),

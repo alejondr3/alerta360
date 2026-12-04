@@ -27,6 +27,8 @@ jobs:
         run: ctest --test-dir build -C Debug --output-on-failure
       - name: Verificar menu de cinco opciones
         run: python pruebas/verificar_menu.py
+      - name: Verificar sincronizacion sin recarga
+        run: node pruebas/verificar_sincronizacion.cjs
 
   sanitizadores:
     name: Memoria y comportamiento indefinido

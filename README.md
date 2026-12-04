@@ -59,7 +59,7 @@ La opción **3** abre `mapa_alerta360.html` en el navegador con la imagen genera
 
 La ilustración generada con IA es el único fondo incorporado en el ejecutable y funciona sin Internet. La imagen original de Postgrado UPSA se conserva en `datos/` como fuente de referencia. Las aulas se reconocen por el catálogo; sus marcadores indican una ubicación **aproximada por bloque**, sin inventar planos interiores. Los lugares sin posición verificada mantienen su información en el listado.
 
-La consola actualiza el archivo del mapa después de cada operación mientras el mapa esté activo. El navegador lo recarga cuando no se está interactuando. El panel **Más opciones**, cerrado al iniciar, reúne filtros, búsqueda del catálogo, plantas y el grafo académico.
+Al registrar o cancelar una incidencia, la consola publica un pequeño archivo de datos y el mapa lo consulta cada **750 ms**. La página se actualiza **sin recargar**, incluso con el cursor sobre el mapa, y conserva zoom, desplazamiento, filtros y selección. Al salir de la consola se indica **Sesión cerrada** y se conserva la última información. El panel **Más opciones**, cerrado al iniciar, reúne filtros, búsqueda del catálogo, plantas y el grafo académico.
 
 ## Cinco opciones en total
 
@@ -119,13 +119,14 @@ Para reproducir una sesión completa en PowerShell:
 ```powershell
 Get-Content pruebas/entrada_registro.txt | ./alerta360.exe
 python pruebas/verificar_menu.py
+node pruebas/verificar_sincronizacion.cjs
 ```
 
 [Casos y entradas reproducibles](pruebas/CASOS.md) · [Verificación](pruebas/VERIFICACION.txt) · [Resultados de CI](https://github.com/alejondr3/alerta360/actions)
 
 ## Alcance
 
-Las incidencias permanecen en memoria hasta cerrar la aplicación. El programa libera las estructuras al salir o recibir fin de entrada. `mapa_alerta360.html` conserva una instantánea visual; no recupera la sesión al reiniciar. Cada sesión visual debe usar su propia carpeta para evitar compartir el archivo generado. El fondo actual es `datos/campus-upsa-vista-limpia.png`. Se retiraron capturas antiguas, salidas de prueba regenerables y recursos de interfaz sin uso.
+Las incidencias permanecen en memoria hasta cerrar la aplicación. El programa libera las estructuras al salir o recibir fin de entrada. `mapa_alerta360.html` y su archivo `mapa_alerta360.html.datos.js` deben permanecer juntos. Conservan la última vista, pero no recuperan la sesión en memoria al reiniciar. Cada sesión visual debe usar su propia carpeta para evitar compartir el archivo generado. El fondo actual es `datos/campus-upsa-vista-limpia.png`. Se retiraron capturas antiguas, salidas de prueba regenerables y recursos de interfaz sin uso.
 
 Proyecto académico de Estructuras de Datos, UPSA. No es un producto oficial de la universidad. La asistencia de IA se declara en [uso_IA.txt](uso_IA.txt).
 
@@ -138,4 +139,4 @@ Proyecto académico de Estructuras de Datos, UPSA. No es un producto oficial de 
 - **docs/**: arquitectura y ejemplo del renderizador de texto del núcleo.
 - **CMakeLists.txt, Makefile y .github/**: compilación y verificaciones automáticas.
 
-El ejecutable local de Windows se llama **alerta360.exe**. Los binarios y el HTML de sesión se excluyen de GitHub; no se necesita un segundo ejecutable con sufijo `actualizado`.
+El ejecutable local de Windows se llama **alerta360.exe**. Los binarios, el HTML y el archivo de datos de sesión se excluyen de GitHub; no se necesita un segundo ejecutable con sufijo `actualizado`.

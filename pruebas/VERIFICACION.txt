@@ -6,3 +6,7 @@ No hay submenus ni menu academico alternativo. Registro de cuatro campos,
 listado breve, cancelacion, entradas invalidas, duplicados y EOF verificados.
 El mapa conserva la imagen generada. La suite T32 verifica la exportacion
 y T25 mantiene la cobertura del renderizador de texto del nucleo.
+
+Actualizacion del mapa: T32 verifica HTML intacto y datos ligeros con alta,
+cancelacion y cierre. La prueba JavaScript verifica callback, consultas,
+reintentos y preservacion de foco y desplazamiento, sin recargas.
