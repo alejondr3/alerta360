@@ -126,8 +126,7 @@ una red peatonal medida del campus real.
 `registrarAula` valida bloque, aula, ID y gravedad antes de crear el registro.
 La gravedad solicitada se guarda mientras el ID atraviesa la cola FIFO; cuando
 llega al frente, la clasificación automática fija la gravedad y lo inserta en
-el heap. Una recibida antigua sin gravedad no se salta. El modo `--consigna`
-conserva la entrada y clasificación originales.
+el heap. Una recibida antigua sin gravedad no se salta. Las operaciones originales permanecen verificadas por la suite del núcleo.
 
 El valor interno `zona = -1` identifica un reporte por bloque/aula que todavía
 no tiene correspondencia con el grafo. Se admite solo con ambos campos válidos.
@@ -156,11 +155,16 @@ geografica y no produce tiempos de recorrido reales.
 
 Una ubicacion del catalogo elegida explicitamente prevalece sobre el bloque ingresado. Las referencias del plano sin correspondencia de bloque se listan sin inventar una posicion. La vista no modifica el heap, el BST, la cola ni los estados. Su recorrido cuesta O(n) con un catalogo fijo de 205 entradas; los seis contadores requieren O(1) memoria auxiliar. No usa HTML, imagenes incorporadas, APIs de apertura del navegador ni bibliotecas externas.
 
-El menu normal tiene cuatro opciones y un submenu; `--consigna` conserva la numeracion academica. Los caracteres del esquema son ASCII y los nombres del catalogo se imprimen en UTF-8.
+La consola tiene un unico menu de cinco opciones, sin submenus ni menu alternativo. Los caracteres del esquema son ASCII y los nombres del catalogo se imprimen en UTF-8.
 
 
 ## Fondo y actualizacion del mapa
 
 `MapaVisual` incorpora exclusivamente `MapaCampusLimpio.inc`, que codifica el PNG `datos/campus-upsa-vista-limpia.png` en literales cortos compatibles con MSVC. La imagen original se mantiene como fuente en datos, fuera del ejecutable. La plantilla presenta bloques, aulas e incidencias sobre la ilustracion, con controles avanzados plegados.
 
-La opcion 3 (11 con --consigna) abre el mapa; las operaciones siguientes actualizan el HTML de forma atomica. --visual abre esa vista al iniciar. El esquema de texto permanece como opcion 4 -> 10. Los datos de ubicacion no alteran las rutas del grafo.
+La opcion 3 abre el mapa; registrar o cancelar con el mapa activo actualiza el HTML de forma atomica. --visual abre esa vista al iniciar. El renderizador de texto se conserva como componente verificado del nucleo, sin agregar acciones al menu. Los datos de ubicacion no alteran las rutas del grafo.
+
+
+## Consola de cinco opciones
+
+El menu ofrece registrar, listar, abrir mapa, cancelar y salir. No existe un submenu de operaciones ni un modo de menu academico separado. La lista simple recorre la lista propietaria sin modificarla; cada linea muestra ID, bloque, aula, gravedad y estado. El alta y la cancelacion mantienen las reglas del coordinador. Las operaciones adicionales de las estructuras siguen disponibles en el nucleo y se comprueban en las 32 pruebas.

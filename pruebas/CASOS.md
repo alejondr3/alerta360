@@ -37,19 +37,10 @@ La suite incluye 32 escenarios y se ejecuta con `./alerta360 --pruebas` o CTest.
 | T31 | Vinculacion automatica del aula sin nuevas preguntas |
 | T32 | Mapa con imagen generada, actualizacion y errores de escritura |
 
-## Sesiones reproducibles
+## Consola de cinco opciones
 
-En PowerShell: `Get-Content pruebas/entrada_registro.txt | ./alerta360.exe`.
+`python pruebas/verificar_menu.py` localiza el ejecutable compilado o acepta su ruta como argumento. Comprueba que cada menu tenga exactamente cinco acciones, sin submenus ni modo alternativo; prueba registro de cuatro campos, listado breve, cancelacion, ID duplicado, entradas invalidas y cierre seguro por fin de entrada.
 
-| Entrada | Modo | Cobertura |
-| :--- | :--- | :--- |
-| entrada_aceptacion.txt | --consigna | Casos academicos, rutas, estados y prioridad. |
-| entrada_invalidas.txt | --consigna | Entradas incorrectas y operaciones rechazadas. |
-| entrada_foto.txt | --consigna | Vinculacion de referencia de la fuente. |
-| entrada_mapa.txt | --consigna | Vinculacion de lugar del catalogo. |
-| entrada_registro.txt | Normal | Registro de cuatro campos y consulta. |
-| entrada_aulas.txt | Normal | Reconocimiento y conservacion de aulas. |
-| entrada_interfaz_simple.txt | Normal | Menu, correccion, deshacer y cancelacion. |
-| entrada_consola.txt | Normal | Esquema opcional, aulas, detalle y cancelacion. |
+Entradas disponibles: `entrada_registro.txt`, `entrada_aulas.txt` y `entrada_invalidas.txt`. Se reproducen sin argumentos, por ejemplo: `Get-Content pruebas/entrada_registro.txt | ./alerta360.exe`. No abren el navegador.
 
-Estas sesiones no abren mapas en el navegador. T32 verifica el HTML generado, imagen PNG unica, sustitucion de la instantanea y errores de escritura seguros. T25 comprueba que consultar el esquema de texto no cambie los datos.
+Los antiguos casos de aceptacion, rutas y operaciones avanzadas siguen cubiertos en `Pruebas.cpp`; las entradas que dependian de menus retirados fueron eliminadas. T25 verifica el renderizador de texto del nucleo; T32 verifica el mapa con imagen generada y la escritura segura del HTML.

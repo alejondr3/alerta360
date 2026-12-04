@@ -1,13 +1,8 @@
-VERIFICACION ACTUAL - 01/12/2026
+VERIFICACION - 04/12/2026
 
-32 escenarios aprobados con CMake/CTest. T32 comprueba PNG generado como
-fondo unico del HTML, datos del aula, documento completo y escritura segura.
-T25 conserva las verificaciones del esquema opcional y lectura sin cambios.
-
-La imagen incorporada se decodifica y compara byte por byte con el PNG de
-datos/. JavaScript se verifica con node --check. Se reproducen las ocho
-entradas de pruebas/CASOS.md sin abrir el navegador.
-
-GitHub Actions ejecuta las pruebas en Windows y Linux; Linux agrega
-AddressSanitizer y UndefinedBehaviorSanitizer. Los resultados completos
-estan disponibles en Actions o al ejecutar --pruebas localmente.
+32 escenarios del nucleo aprobados. La verificacion de menu comprueba cinco
+acciones exactas: registrar, ver incidencias, ver mapa, cancelar y salir.
+No hay submenus ni menu academico alternativo. Registro de cuatro campos,
+listado breve, cancelacion, entradas invalidas, duplicados y EOF verificados.
+El mapa conserva la imagen generada. La suite T32 verifica la exportacion
+y T25 mantiene la cobertura del renderizador de texto del nucleo.

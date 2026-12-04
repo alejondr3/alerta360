@@ -6,7 +6,7 @@
 ![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C)
 ![Pruebas](https://img.shields.io/badge/escenarios-32-165c46)
 
-Registrá un problema con **bloque, aula, ID y gravedad**, consultá su ubicación sobre la **imagen generada basada en el plano de Postgrado UPSA** y administrá su atención por prioridad. El registro y las operaciones se hacen en consola; el mapa se abre en el navegador. Funciona sin servidor ni conexión a Internet, con la imagen incorporada en el ejecutable.
+Registrá un problema con **bloque, aula, ID y gravedad**, consultá su ubicación sobre la **imagen generada basada en el plano de Postgrado UPSA** y consultá su gravedad y estado. El registro y las operaciones se hacen en consola; el mapa se abre en el navegador. Funciona sin servidor ni conexión a Internet, con la imagen incorporada en el ejecutable.
 
 ## Inicio rápido
 
@@ -35,8 +35,8 @@ El ejecutable queda en `build/alerta360` con generadores de una configuración; 
 === ALERTA360 ===
 1 Registrar incidencia
 2 Ver incidencias
-3 Ver mapa de la UPSA
-4 Mas opciones
+3 Ver mapa
+4 Cancelar incidencia
 0 Salir
 ```
 
@@ -61,27 +61,11 @@ La ilustración generada con IA es el único fondo incorporado en el ejecutable 
 
 La consola actualiza el archivo del mapa después de cada operación mientras el mapa esté activo. El navegador lo recarga cuando no se está interactuando. El panel **Más opciones**, cerrado al iniciar, reúne filtros, búsqueda del catálogo, plantas y el grafo académico.
 
-### Esquema de consola opcional
+## Cinco opciones en total
 
-**4 → 10** conserva el mapa ASCII. Muestra cantidades y gravedad máxima por bloque, permite consultar las aulas de un bloque y buscar una incidencia por ID. Las canceladas y resueltas se conservan en el historial. [Ejemplo del esquema](docs/mapa-consola.txt).
+El menú es único y no tiene submenús. **2** muestra una línea por incidencia con ID, bloque, aula, gravedad y estado. **4** pide el ID para cancelar un reporte y conserva su historial. **0** cierra el programa.
 
-## Más opciones
-
-| Opción del submenú | Acción |
-| :---: | :--- |
-| **1** | Buscar por ID. |
-| **2** | Cambiar gravedad. |
-| **3** | Deshacer el último cambio de gravedad. |
-| **4** | Asignar la siguiente por prioridad. |
-| **5** | Resolver una asignada. |
-| **6** | Cancelar una recibida o pendiente. |
-| **7** | Gestionar costos, cierres y restauraciones de rutas. |
-| **8** | Vincular un lugar del catálogo; ingresar **206** para listar los lugares en consola. |
-| **9** | Vincular una referencia numerada de la imagen generada. |
-| **10** | Consultar el esquema por bloques en consola. |
-| **0** | Volver. |
-
-Las correcciones de gravedad se deshacen mientras la incidencia siga pendiente. Si una asignación no tiene ruta, la incidencia permanece pendiente. Los registros de bloque y aula esperan una configuración verificada de rutas por bloque; no se inventa una conexión con el grafo académico.
+Las funciones académicas de las estructuras, cambios de gravedad y Dijkstra permanecen en el núcleo y en sus pruebas automáticas; no agregan opciones a la consola de uso diario. El registro sigue pidiendo exactamente cuatro campos.
 
 ## Catálogo y fuentes
 
@@ -102,7 +86,7 @@ Por ejemplo, **D-203** figura como **Laboratorio de Redes · 2da. Planta**. Un a
 | Pila LIFO | Historial de cambios de gravedad. |
 | Grafo ponderado y Dijkstra | Rutas mínimas sobre los ocho nodos académicos. |
 
-`main.cpp` gestiona las entradas. `SistemaAlerta360` coordina las operaciones; `MapaVisual` genera la vista sobre la imagen generada y `MapaConsola` conserva el esquema de texto como alternativa. `UbicacionesCampus` contiene el catálogo. `DatosJSON` conserva la serialización de datos para la vista del mapa y las verificaciones.
+`main.cpp` gestiona las entradas. `SistemaAlerta360` coordina las operaciones; `MapaVisual` genera la vista sobre la imagen generada y `MapaConsola` conserva el renderizador de texto que se verifica en las pruebas del núcleo. `UbicacionesCampus` contiene el catálogo. `DatosJSON` conserva la serialización de datos para la vista del mapa y las verificaciones.
 
 El grafo académico parte de **0 · Central de soporte** y conserva las zonas y pesos de la consigna. Las rutas de control cuestan 8 minutos hacia la zona 3 y 13 hacia la zona 7. Sus pesos no representan mediciones reales sobre el campus.
 
@@ -115,10 +99,8 @@ El grafo académico parte de **0 · Central de soporte** y conserva las zonas y 
 | Sin argumentos | Menú principal en consola. |
 | `--mapa` | Genera y abre un mapa vacío con la imagen generada, y termina. |
 | `--visual` | Abre el mapa con imagen al iniciar y continúa con la consola. |
-| `--consigna` | Registro y menú académico originales; opción **11** abre el mapa con imagen. |
 | `--pruebas` | Ejecuta los 32 escenarios automáticos y devuelve 0 si pasan. |
 
-En `--consigna`, las opciones son: 1 registrar, 2 clasificar, 3 cambiar gravedad, 4 deshacer, 5 asignar, 6 resolver, 7 cancelar, 8 buscar, 9 informes, 10 rutas, 11 mapa, 12 catálogo, 13 referencia y 0 salir.
 
 ## Verificación
 
@@ -135,8 +117,8 @@ La suite verifica prioridad, cancelaciones, estructuras, Dijkstra, validaciones,
 Para reproducir una sesión completa en PowerShell:
 
 ```powershell
-Get-Content pruebas/entrada_consola.txt | ./alerta360.exe
-Get-Content pruebas/entrada_aceptacion.txt | ./alerta360.exe --consigna
+Get-Content pruebas/entrada_registro.txt | ./alerta360.exe
+python pruebas/verificar_menu.py
 ```
 
 [Casos y entradas reproducibles](pruebas/CASOS.md) · [Verificación](pruebas/VERIFICACION.txt) · [Resultados de CI](https://github.com/alejondr3/alerta360/actions)
@@ -153,7 +135,7 @@ Proyecto académico de Estructuras de Datos, UPSA. No es un producto oficial de 
 - **Código:** archivos `.cpp`, `.h` y `.inc` en la raíz. El `.inc` de la imagen permite abrir el mapa sin depender de archivos externos.
 - **datos/**: ilustración utilizada, imagen de origen, catálogo y procedencia.
 - **pruebas/**: casos, entradas reproducibles y resumen de verificación. Los resultados completos se generan con `--pruebas` o se consultan en CI.
-- **docs/**: arquitectura y ejemplo del esquema opcional.
+- **docs/**: arquitectura y ejemplo del renderizador de texto del núcleo.
 - **CMakeLists.txt, Makefile y .github/**: compilación y verificaciones automáticas.
 
 El ejecutable local de Windows se llama **alerta360.exe**. Los binarios y el HTML de sesión se excluyen de GitHub; no se necesita un segundo ejecutable con sufijo `actualizado`.

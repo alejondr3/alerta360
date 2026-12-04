@@ -10,6 +10,16 @@ void SistemaAlerta360::mostrarMapaConsola(std::ostream& out, const std::string& 
     dibujarMapaConsola(lista_,out,bloque);
 }
 
+void SistemaAlerta360::mostrarListadoSimple(std::ostream& out) const {
+    out << "\n--- Incidencias ---\n";
+    if (!lista_.cantidad()) {out << "No hay incidencias registradas.\n";return;}
+    for (auto* n=lista_.cabeza();n;n=n->siguiente) {
+        const auto& i=n->dato;
+        out << '#' << i.id << " | Bloque " << i.bloque << " | Aula " << i.aula
+            << " | Gravedad " << i.gravedad << " | " << nombreEstado(i.estado) << '\n';
+    }
+}
+
 namespace {
 std::string limpiarCampo(const std::string& texto) {
     const auto inicio=texto.find_first_not_of(" \t\r\n");

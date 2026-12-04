@@ -25,6 +25,8 @@ jobs:
         run: cmake --build build --config Debug --parallel 2
       - name: Ejecutar las 32 pruebas
         run: ctest --test-dir build -C Debug --output-on-failure
+      - name: Verificar menu de cinco opciones
+        run: python pruebas/verificar_menu.py
 
   sanitizadores:
     name: Memoria y comportamiento indefinido

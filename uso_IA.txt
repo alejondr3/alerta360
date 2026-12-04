@@ -18,3 +18,7 @@ y salidas regenerables para mantener una entrega clara.
 
 El estudiante debe revisar, comprender y adaptar el codigo antes de su
 defensa. No se declaran cambios personales ni revisiones que no consten.
+
+04/12/2026: se redujo la consola a cinco acciones totales, sin submenus.
+Se conservaron las estructuras y su suite, se simplifico el listado y se
+agregaron comprobaciones reproducibles de entrada y cierre seguro.
