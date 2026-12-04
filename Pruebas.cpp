@@ -469,6 +469,29 @@ int ejecutarPruebas(std::ostream& out) {
             fs::remove_all(dir);
         } catch (...) {fs::remove_all(dir);throw;}
     });
+    prueba("T33", "Resolver por aula conserva historial, heap y sincronizacion", [&] {
+        SistemaAlerta360 x;
+        x.registrarAula("D","203",201,5,log);
+        x.registrarAula("A","108",202,3,log);
+        x.cambiarGravedad(201,4,log);
+        exigir(x.marcarResuelta(201,log) && x.buscar(201)->estado==Estado::RESUELTA
+            && !x.buscar(201)->ruta.existe && x.buscar(201)->posicionHeap==-1,
+            "Pendiente por aula resuelta sin ruta ficticia y fuera del heap",out);
+        const int esperados[]={202};
+        exigir(orden(x,esperados,1) && x.cantidad()==2 && x.validarConsistencia(),
+            "Conserva historial y prioridad de las otras pendientes",out);
+        exigir(!x.marcarResuelta(201,log) && !x.cancelar(201,log)
+            && !x.deshacerGravedad(log) && !x.marcarResuelta(999,log),
+            "No reabre resueltas ni aplica correcciones antiguas",out);
+        exigir(x.cancelar(202,log) && !x.marcarResuelta(202,log),
+            "Cancelada y resuelta siguen siendo estados distintos",out);
+        std::ostringstream datos,mapa;
+        x.exportarDatosMapa(datos);x.mostrarMapaConsola(mapa);
+        exigir(datos.str().find("RESUELTA")!=std::string::npos
+            && datos.str().find("CANCELADA")!=std::string::npos
+            && mapa.str().find("Total: 0")!=std::string::npos && x.validarConsistencia(),
+            "Ambos estados llegan al mapa y dejan de ser incidencias activas",out);
+    });
     out << "\n=== Resumen: " << aprobadas << " aprobadas, " << fallidas << " fallidas ===\n";
     out << "\n--- Registro de operaciones y entradas de prueba ---\n" << log.str();
     return fallidas == 0 ? 0 : 1;

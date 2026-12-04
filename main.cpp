@@ -48,7 +48,7 @@ std::string leerCampo(const std::string& mensaje, std::size_t limite) {
 }
 void menu() {
     std::cout << "\n=== ALERTA360 ===\n"
-        "1 Registrar incidencia\n2 Ver incidencias\n3 Ver mapa\n4 Cancelar incidencia\n0 Salir\n";
+        "1 Registrar incidencia\n2 Ver incidencias\n3 Ver mapa\n4 Actualizar estado\n0 Salir\n";
 }
 }
 
@@ -105,8 +105,12 @@ int main(int argc, char* argv[]) {
                 } else if (opcion==2) sistema.mostrarListadoSimple(std::cout);
                 else if (opcion==3) mostrarMapa();
                 else {
-                    const int id=leerEntero("ID a cancelar: ",1,std::numeric_limits<int>::max());
-                    sistema.cancelar(id,std::cout);
+                    const int id=leerEntero("ID de incidencia: ",1,std::numeric_limits<int>::max());
+                    if (!sistema.buscar(id)) {std::cout << "ID inexistente.\n";continue;}
+                    const int estado=leerEntero("1 Resuelta | 2 Cancelada | 0 Volver: ",0,2);
+                    if (!estado) continue;
+                    if (estado==1) sistema.marcarResuelta(id,std::cout);
+                    else sistema.cancelar(id,std::cout);
                 }
                 if (mapaActivo && (opcion==1 || opcion==4)) actualizarMapa();
             }

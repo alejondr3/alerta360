@@ -38,7 +38,7 @@ flowchart TD
 - `GrafoCampus.h/.cpp`: matriz 8x8 y Dijkstra con reconstruccion de camino.
 - `SistemaAlerta360.h/.cpp`: reglas, coordinacion, consultas e invariantes.
 - `main.cpp`: entrada validada, menu y manejo de EOF.
-- `Pruebas.cpp`: 32 escenarios reproducibles con verificaciones automaticas.
+- `Pruebas.cpp`: 33 escenarios reproducibles con verificaciones automaticas.
 - `MapaConsola.h/.cpp`: esquema ASCII, conteos e incidencias por bloque.
 - `DatosJSON.h/.cpp`: serializacion independiente de la interfaz.
 - `UbicacionesCampus.h/.cpp`: catalogo compilado de los 205 lugares UPSA.
@@ -59,7 +59,7 @@ copiar las clases propietarias para evitar double free. El cierre es idempotente
 Invariantes: enlaces dobles reciprocos; IDs unicos; BST apunta al original;
 cola contiene RECIBIDAS y canceladas aun no descartadas; heap contiene todas y
 solo las PENDIENTES, una vez cada una; padre con prioridad mayor o igual a hijos;
-solo ASIGNADAS/RESUELTAS tienen ruta. `validarConsistencia()` verifica estas
+ASIGNADAS y RESUELTAS del grafo conservan ruta; las RESUELTAS por aula pueden cerrarse sin una ruta configurada. `validarConsistencia()` verifica estas
 condiciones en pruebas y no se ejecuta en cada accion del menu.
 
 ## Complejidad
@@ -153,7 +153,7 @@ geografica y no produce tiempos de recorrido reales.
 
 Una ubicacion del catalogo elegida explicitamente prevalece sobre el bloque ingresado. Las referencias del plano sin correspondencia de bloque se listan sin inventar una posicion. La vista no modifica el heap, el BST, la cola ni los estados. Su recorrido cuesta O(n) con un catalogo fijo de 205 entradas; los seis contadores requieren O(1) memoria auxiliar. No usa HTML, imagenes incorporadas, APIs de apertura del navegador ni bibliotecas externas.
 
-La consola tiene un unico menu de cinco opciones, sin submenus ni menu alternativo. Los caracteres del esquema son ASCII y los nombres del catalogo se imprimen en UTF-8.
+La consola tiene un unico menu principal de cinco opciones y una decision breve de estado, sin menu alternativo. Los caracteres del esquema son ASCII y los nombres del catalogo se imprimen en UTF-8.
 
 
 ## Fondo y actualizacion del mapa
@@ -165,7 +165,7 @@ La opcion 3 abre el mapa; registrar o cancelar con el mapa activo actualiza el H
 
 ## Consola de cinco opciones
 
-El menu ofrece registrar, listar, abrir mapa, cancelar y salir. No existe un submenu de operaciones ni un modo de menu academico separado. La lista simple recorre la lista propietaria sin modificarla; cada linea muestra ID, bloque, aula, gravedad y estado. El alta y la cancelacion mantienen las reglas del coordinador. Las operaciones adicionales de las estructuras siguen disponibles en el nucleo y se comprueban en las 32 pruebas.
+El menu ofrece registrar, listar, abrir mapa, actualizar estado y salir. Actualizar estado pide ID y una decision breve: resuelta, cancelada o volver. No hay un menu academico separado. La lista simple recorre la lista propietaria sin modificarla; cada linea muestra ID, bloque, aula, gravedad y estado. El alta y la cancelacion mantienen las reglas del coordinador. Las operaciones adicionales de las estructuras siguen disponibles en el nucleo y se comprueban en las 33 pruebas.
 
 
 ## Sincronizacion sin recarga
@@ -175,3 +175,10 @@ El menu ofrece registrar, listar, abrir mapa, cancelar y salir. No existe un sub
 La pagina carga ese script local cada 750 ms con una URL sin cache. Esto funciona con archivos locales sin usar fetch. El callback valida el paquete y solo redibuja si cambio el estado. Conserva las variables de zoom, seleccion y filtros, y restaura desplazamientos y foco. Las consultas son seriales, tienen limite de espera y reintentan los errores. El cierre normal publica activa=false antes de liberar los registros; la pagina conserva los datos finales. El boton Actualizar tambien consulta datos, sin recargar HTML.
 
 La exportacion completa cuesta O(n+B), con B imagen y catalogo; la actualizacion posterior cuesta O(n) respecto del numero de registros y su texto. No se repite la exportacion de la imagen en cada operacion.
+
+
+## Resolucion por aula
+
+`marcarResuelta` permite cerrar una PENDIENTE registrada por bloque y aula (zona=-1): la retira del heap y conserva sus datos en la lista y el BST. No inventa una ruta. Si ya esta ASIGNADA, delega en la transicion `resolver` del grafo, que mantiene sus reglas originales. Una RESUELTA o CANCELADA no puede cerrarse de nuevo; las correcciones previas se descartan al intentar deshacer sobre un registro cerrado.
+
+La validacion distingue las resueltas del grafo, con ruta registrada, de las resueltas por aula sin ruta. Actualizar el estado publica los mismos datos ligeros del mapa; la vista de activas excluye ambos tipos de cierre y el filtro Todas permite consultar el historial.

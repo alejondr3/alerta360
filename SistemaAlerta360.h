@@ -26,6 +26,7 @@ public:
     bool deshacerGravedad(std::ostream&);
     bool asignarSiguiente(std::ostream&);
     bool resolver(int id, std::ostream&);
+    bool marcarResuelta(int id, std::ostream&);
     bool cancelar(int id, std::ostream&);
     const Incidencia* buscar(int id) const { return indice_.buscar(id); }
     int proximos(int* ids, int limite) const { return heap_.proximos(ids, limite); }

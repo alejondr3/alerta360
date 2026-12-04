@@ -4,7 +4,7 @@
 
 [![Compilación y pruebas](https://github.com/alejondr3/alerta360/actions/workflows/ci.yml/badge.svg)](https://github.com/alejondr3/alerta360/actions/workflows/ci.yml)
 ![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C)
-![Pruebas](https://img.shields.io/badge/escenarios-32-165c46)
+![Pruebas](https://img.shields.io/badge/escenarios-33-165c46)
 
 Registrá un problema con **bloque, aula, ID y gravedad**, consultá su ubicación sobre la **imagen generada basada en el plano de Postgrado UPSA** y consultá su gravedad y estado. El registro y las operaciones se hacen en consola; el mapa se abre en el navegador. Funciona sin servidor ni conexión a Internet, con la imagen incorporada en el ejecutable.
 
@@ -36,7 +36,7 @@ El ejecutable queda en `build/alerta360` con generadores de una configuración; 
 1 Registrar incidencia
 2 Ver incidencias
 3 Ver mapa
-4 Cancelar incidencia
+4 Actualizar estado
 0 Salir
 ```
 
@@ -59,11 +59,11 @@ La opción **3** abre `mapa_alerta360.html` en el navegador con la imagen genera
 
 La ilustración generada con IA es el único fondo incorporado en el ejecutable y funciona sin Internet. La imagen original de Postgrado UPSA se conserva en `datos/` como fuente de referencia. Las aulas se reconocen por el catálogo; sus marcadores indican una ubicación **aproximada por bloque**, sin inventar planos interiores. Los lugares sin posición verificada mantienen su información en el listado.
 
-Al registrar o cancelar una incidencia, la consola publica un pequeño archivo de datos y el mapa lo consulta cada **750 ms**. La página se actualiza **sin recargar**, incluso con el cursor sobre el mapa, y conserva zoom, desplazamiento, filtros y selección. Al salir de la consola se indica **Sesión cerrada** y se conserva la última información. El panel **Más opciones**, cerrado al iniciar, reúne filtros, búsqueda del catálogo, plantas y el grafo académico.
+Al registrar o actualizar el estado de una incidencia, la consola publica un pequeño archivo de datos y el mapa lo consulta cada **750 ms**. La página se actualiza **sin recargar**, incluso con el cursor sobre el mapa, y conserva zoom, desplazamiento, filtros y selección. Al salir de la consola se indica **Sesión cerrada** y se conserva la última información. El panel **Más opciones**, cerrado al iniciar, reúne filtros, búsqueda del catálogo, plantas y el grafo académico.
 
 ## Cinco opciones en total
 
-El menú es único y no tiene submenús. **2** muestra una línea por incidencia con ID, bloque, aula, gravedad y estado. **4** pide el ID para cancelar un reporte y conserva su historial. **0** cierra el programa.
+El menú principal conserva cinco opciones. La opción 4 solo pide el ID y el estado de destino. **2** muestra una línea por incidencia con ID, bloque, aula, gravedad y estado. **4** pide el ID y permite elegir **1 Resuelta**, **2 Cancelada** o **0 Volver**. Resuelta significa que el problema fue arreglado; cancelada corresponde a un reporte incorrecto, duplicado o que ya no se atenderá. Ambos estados conservan el historial y dejan de contarse como activos. Volver no modifica nada. **0** cierra el programa.
 
 Las funciones académicas de las estructuras, cambios de gravedad y Dijkstra permanecen en el núcleo y en sus pruebas automáticas; no agregan opciones a la consola de uso diario. El registro sigue pidiendo exactamente cuatro campos.
 
@@ -99,7 +99,7 @@ El grafo académico parte de **0 · Central de soporte** y conserva las zonas y 
 | Sin argumentos | Menú principal en consola. |
 | `--mapa` | Genera y abre un mapa vacío con la imagen generada, y termina. |
 | `--visual` | Abre el mapa con imagen al iniciar y continúa con la consola. |
-| `--pruebas` | Ejecuta los 32 escenarios automáticos y devuelve 0 si pasan. |
+| `--pruebas` | Ejecuta los 33 escenarios automáticos y devuelve 0 si pasan. |
 
 
 ## Verificación
@@ -109,10 +109,10 @@ El grafo académico parte de **0 · Central de soporte** y conserva las zonas y 
 ```
 
 ```text
-=== Resumen: 32 aprobadas, 0 fallidas ===
+=== Resumen: 33 aprobadas, 0 fallidas ===
 ```
 
-La suite verifica prioridad, cancelaciones, estructuras, Dijkstra, validaciones, catálogo y mapa de consola. El caso **T25** comprueba el esquema de consola y la consulta sin cambios de datos. **T32** verifica la imagen generada incorporada, la actualización del archivo y el manejo seguro de errores de escritura. GitHub Actions compila y ejecuta las pruebas en Linux y Windows; Linux también utiliza AddressSanitizer y UndefinedBehaviorSanitizer.
+La suite verifica prioridad, cancelaciones, estructuras, Dijkstra, validaciones, catálogo y mapa de consola. El caso **T33** comprueba resolución por aula, historial, heap y estados exportados al mapa. El caso **T25** comprueba el esquema de consola y la consulta sin cambios de datos. **T32** verifica la imagen generada incorporada, la actualización del archivo y el manejo seguro de errores de escritura. GitHub Actions compila y ejecuta las pruebas en Linux y Windows; Linux también utiliza AddressSanitizer y UndefinedBehaviorSanitizer.
 
 Para reproducir una sesión completa en PowerShell:
 

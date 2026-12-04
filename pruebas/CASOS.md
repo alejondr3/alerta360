@@ -1,6 +1,6 @@
 # Pruebas de Alerta360
 
-La suite incluye 32 escenarios y se ejecuta con `./alerta360 --pruebas` o CTest. El proceso devuelve 0 si pasan todos. El registro completo se imprime en consola; no se versionan copias de las salidas.
+La suite incluye 33 escenarios y se ejecuta con `./alerta360 --pruebas` o CTest. El proceso devuelve 0 si pasan todos. El registro completo se imprime en consola; no se versionan copias de las salidas.
 
 | Caso | Verificacion |
 | :--- | :--- |
@@ -37,9 +37,11 @@ La suite incluye 32 escenarios y se ejecuta con `./alerta360 --pruebas` o CTest.
 | T31 | Vinculacion automatica del aula sin nuevas preguntas |
 | T32 | Mapa con imagen generada, actualizacion y errores de escritura |
 
+| T33 | Resolver por aula conserva historial, heap y sincronizacion |
+
 ## Consola de cinco opciones
 
-`python pruebas/verificar_menu.py` localiza el ejecutable compilado o acepta su ruta como argumento. Comprueba que cada menu tenga exactamente cinco acciones, sin submenus ni modo alternativo; prueba registro de cuatro campos, listado breve, cancelacion, ID duplicado, entradas invalidas y cierre seguro por fin de entrada.
+`python pruebas/verificar_menu.py` localiza el ejecutable compilado o acepta su ruta como argumento. Comprueba que cada menu tenga exactamente cinco acciones, con el selector breve de estado y sin modo alternativo; prueba registro de cuatro campos, listado breve, resolucion, cancelacion, volver sin cambios, ID duplicado, entradas invalidas y cierre seguro por fin de entrada.
 
 Entradas disponibles: `entrada_registro.txt`, `entrada_aulas.txt` y `entrada_invalidas.txt`. Se reproducen sin argumentos, por ejemplo: `Get-Content pruebas/entrada_registro.txt | ./alerta360.exe`. No abren el navegador.
 

@@ -2,7 +2,7 @@ ASISTENCIA DE IA - ALERTA360
 
 Se utilizo asistencia para implementar y revisar el modelo, las estructuras
 propias (lista, FIFO, BST, heap y pila), el grafo y Dijkstra, el coordinador,
-el menu, las validaciones, el mapa y la suite de 32 pruebas.
+el menu, las validaciones, el mapa y la suite de 33 pruebas.
 
 El catalogo de 205 lugares se obtuvo de maps.upsa.edu.bo; la copia docente
 verificada el 26/11/2026 incluye 122 espacios y 72 nombres con la palabra Aula.
@@ -25,3 +25,6 @@ agregaron comprobaciones reproducibles de entrada y cierre seguro.
 
 Se asistio en la sincronizacion del mapa mediante un archivo de datos local,
 actualizacion de la pagina sin recargas y pruebas de publicacion y reintentos.
+
+Se agrego la opcion Actualizar estado con resolucion o cancelacion por ID,
+resolucion de reportes de aula sin inventar rutas y la prueba T33.

@@ -193,6 +193,20 @@ bool SistemaAlerta360::cancelar(int id, std::ostream& out) {
     out << "Cancelada " << id << "; conservada en historial.\n";
     return true;
 }
+bool SistemaAlerta360::marcarResuelta(int id, std::ostream& out) {
+    Incidencia* dato=indice_.buscar(id);
+    if (!dato) {out << "ID inexistente.\n";return false;}
+    if (dato->estado==Estado::ASIGNADA) return resolver(id,out);
+    // El registro por aula no requiere inventar una ruta para confirmar un arreglo.
+    if (dato->estado!=Estado::PENDIENTE || dato->zona!=-1) {
+        out << "No se marca como resuelta una " << nombreEstado(dato->estado) << ".\n";
+        return false;
+    }
+    if (!heap_.retirar(*dato)) throw std::logic_error("Pendiente ausente en heap al resolver.");
+    dato->estado=Estado::RESUELTA;
+    out << "Resuelta " << id << "; conservada en historial.\n";
+    return true;
+}
 void SistemaAlerta360::mostrarFicha(const Incidencia& d, std::ostream& out) {
     out << "ID " << d.id << " | " << nombreEstado(d.estado) << " | gravedad " << d.gravedad
         << " | ingreso " << d.secuenciaIngreso << "\n  " << nombreTipo(d.tipo)
@@ -269,7 +283,8 @@ bool SistemaAlerta360::validarConsistencia() const {
             if (d.posicionHeap < 0) return false;
         } else if (d.posicionHeap != -1) return false;
         if (d.estado != Estado::RECIBIDA && d.estado != Estado::CANCELADA && ocurrencias != 0) return false;
-        const bool asignada = d.estado == Estado::ASIGNADA || d.estado == Estado::RESUELTA;
+        const bool asignada = d.estado == Estado::ASIGNADA
+            || (d.estado == Estado::RESUELTA && d.zona!=-1);
         if (asignada != d.ruta.existe) return false;
         if (asignada && (d.ruta.longitud < 2 || d.ruta.longitud > 8 || d.ruta.costo <= 0
             || d.ruta.nodos[0] != 0 || d.ruta.nodos[d.ruta.longitud - 1] != d.zona)) return false;

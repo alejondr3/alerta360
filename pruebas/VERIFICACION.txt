@@ -1,8 +1,8 @@
 VERIFICACION - 04/12/2026
 
-32 escenarios del nucleo aprobados. La verificacion de menu comprueba cinco
-acciones exactas: registrar, ver incidencias, ver mapa, cancelar y salir.
-No hay submenus ni menu academico alternativo. Registro de cuatro campos,
+33 escenarios del nucleo aprobados. La verificacion de menu comprueba cinco
+acciones exactas: registrar, ver incidencias, ver mapa, actualizar estado y salir.
+La opcion 4 pide ID y resuelta/cancelada/volver; no hay menu alternativo. Registro de cuatro campos,
 listado breve, cancelacion, entradas invalidas, duplicados y EOF verificados.
 El mapa conserva la imagen generada. La suite T32 verifica la exportacion
 y T25 mantiene la cobertura del renderizador de texto del nucleo.
@@ -10,3 +10,7 @@ y T25 mantiene la cobertura del renderizador de texto del nucleo.
 Actualizacion del mapa: T32 verifica HTML intacto y datos ligeros con alta,
 cancelacion y cierre. La prueba JavaScript verifica callback, consultas,
 reintentos y preservacion de foco y desplazamiento, sin recargas.
+
+T33: resuelta por aula fuera del heap, historial conservado y sin ruta
+ficticia; rechazos de estados cerrados, deshacer antiguo y ID inexistente.
+Menu: resolucion, cancelacion, volver sin modificar y actualizacion de datos.
