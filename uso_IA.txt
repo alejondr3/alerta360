@@ -1,30 +1,4 @@
-ASISTENCIA DE IA - ALERTA360
+Alerta360 · Declaración de asistencia de IA
 
-Se utilizo asistencia para implementar y revisar el modelo, las estructuras
-propias (lista, FIFO, BST, heap y pila), el grafo y Dijkstra, el coordinador,
-el menu, las validaciones, el mapa y la suite de 33 pruebas.
-
-El catalogo de 205 lugares se obtuvo de maps.upsa.edu.bo; la copia docente
-verificada el 26/11/2026 incluye 122 espacios y 72 nombres con la palabra Aula.
-No se inventaron planos interiores ni tiempos peatonales reales.
-
-Se genero con image_gen la ilustracion campus-upsa-vista-limpia.png a partir
-del plano de Postgrado UPSA. Se usa como fondo de la interfaz. Su prompt,
-la imagen de origen y la procedencia se conservan en datos/.
-
-Se asistio en README, arquitectura, CMake, Makefile, GitHub Actions, pruebas
-y publicacion en el repositorio autorizado. Se retiraron recursos obsoletos
-y salidas regenerables para mantener una entrega clara.
-
-El estudiante debe revisar, comprender y adaptar el codigo antes de su
-defensa. No se declaran cambios personales ni revisiones que no consten.
-
-04/12/2026: se redujo la consola a cinco acciones totales, sin submenus.
-Se conservaron las estructuras y su suite, se simplifico el listado y se
-agregaron comprobaciones reproducibles de entrada y cierre seguro.
-
-Se asistio en la sincronizacion del mapa mediante un archivo de datos local,
-actualizacion de la pagina sin recargas y pruebas de publicacion y reintentos.
-
-Se agrego la opcion Actualizar estado con resolucion o cancelacion por ID,
-resolucion de reportes de aula sin inventar rutas y la prueba T33.
+Se utilizó asistencia de IA en el desarrollo previo de las estructuras, el grafo, la coordinación y las pruebas. En esta revisión, Codex contrastó el repositorio alejondr3/alerta360 (375e1d2) con la consigna UPSA, adaptó el menú y las validaciones, retiró la vista web y el registro por aula, preparó pruebas de consola y redactó la documentación y el informe.
+Se conservaron el modelo de estructuras propias y las pruebas T01–T22 aplicables. Las zonas, conexiones y casos de aceptación proceden de UPSA_Alerta360_Proyecto_Integrador_B.pdf. No se atribuye a los integrantes una revisión o una defensa que aún no hayan realizado.

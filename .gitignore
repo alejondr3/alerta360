@@ -2,12 +2,6 @@
 /build*/
 /alerta360
 /alerta360_asan
-/mapa_alerta360.html
-/mapa_alerta360.html.tmp
-/mapa_alerta360.html.datos.js
-/mapa_alerta360.html.datos.js.tmp
-/pruebas/salida_*.txt
-/pruebas/resultados.txt
 *.exe
 *.o
 *.obj
