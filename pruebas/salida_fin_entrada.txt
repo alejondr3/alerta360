@@ -1,0 +1,41 @@
+
+=== ALERTA360 | SOPORTE DEL CAMPUS ===
+01 Registrar
+02 Clasificar siguiente
+03 Cambiar gravedad
+04 Deshacer gravedad
+05 Asignar siguiente
+06 Resolver
+07 Cancelar
+08 Buscar por ID
+09 Listados e indicadores
+10 Gestionar rutas
+00 Salir
+Opcion: ID: 1 Energia   2 Red   3 Equipo   4 Clima   5 Infraestructura   6 Otro
+Tipo: Descripcion (10-120 caracteres): 1 Biblioteca
+2 Laboratorios
+3 Coliseo
+4 Residencias
+5 Cafeteria
+6 Centro de salud universitario
+7 Estadio
+Zona: Registrada 8: RECIBIDA, secuencia 1.
+
+=== ALERTA360 | SOPORTE DEL CAMPUS ===
+01 Registrar
+02 Clasificar siguiente
+03 Cambiar gravedad
+04 Deshacer gravedad
+05 Asignar siguiente
+06 Resolver
+07 Cancelar
+08 Buscar por ID
+09 Listados e indicadores
+10 Gestionar rutas
+00 Salir
+Opcion: ID 8 | RECIBIDA | gravedad 0 | ingreso 1
+  Red | zona 1 (Biblioteca)
+  Falla de energia
+Gravedad (1-5): 
+Fin de entrada.
+Liberacion: heap=0, pila=0, cola=1, BST=1, lista=1.
