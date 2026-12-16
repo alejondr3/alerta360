@@ -10,9 +10,14 @@
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: 1 Energia   2 Red   3 Equipo   4 Clima   5 Infraestructura   6 Otro
-Tipo: Descripcion (10-120 caracteres): 1 Biblioteca
+Tipo: Descripcion (10-120 caracteres): Bloque UPSA (A-E, 0 para volver): Aulas y laboratorios del bloque E:
+101  105  107  109  111  113  115  117  119  100  102  104  106  108  110  112  114  116  
+Aula (0 para cambiar bloque): E-117 Laboratorio de Máquinas y Herramientas / Laboratorio de Automatización Industrial (Neumática) | 1ra. Planta
+Zona del ejercicio para Dijkstra (independiente del aula UPSA):
+1 Biblioteca
 2 Laboratorios
 3 Coliseo
 4 Residencias
@@ -32,10 +37,12 @@ Zona: Registrada 8: RECIBIDA, secuencia 1.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID 8 | RECIBIDA | gravedad 0 | ingreso 1
   Red | zona 1 (Biblioteca)
   Falla de energia
+  UPSA | Bloque E | E-117 Laboratorio de Máquinas y Herramientas / Laboratorio de Automatización Industrial (Neumática) | 1ra. Planta
 Gravedad (1-5): 
 Fin de entrada.
 Liberacion: heap=0, pila=0, cola=1, BST=1, lista=1.

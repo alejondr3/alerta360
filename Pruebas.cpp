@@ -1,3 +1,8 @@
+#include "MapaVisual.h"
+#include "UbicacionesCampus.h"
+#include <filesystem>
+#include <chrono>
+#include <fstream>
 #include "SistemaAlerta360.h"
 #include <limits>
 #include <ostream>
@@ -244,6 +249,55 @@ int ejecutarPruebas(std::ostream& out) {
         x.clasificarSiguiente(3,log);
         exigir(!x.cambiarGravedad(1,3,log) && x.correcciones() == 0 && x.validarConsistencia(),
                 "Mismo valor no crea una correccion ficticia", out);
+    });
+    prueba("T23", "Catalogo UPSA y prioridad por aula", [&] {
+        SistemaAlerta360 x;
+        int total=0;
+        for (int id=1; id<=205; ++id) {
+            const auto* p=buscarUbicacionCampus(id);
+            if (!p || !p->docente) continue;
+            const std::string nombre=p->nombre;
+            const auto* sala=buscarAulaCampus(p->bloque,nombre.substr(0,nombre.find(' ')));
+            if (sala!=p) throw std::runtime_error(nombre);
+            ++total;
+        }
+        exigir(total==122 && !buscarAulaCampus("A","D-203")
+            && !x.registrar(42,"Falla de red",Tipo::RED,2,log,999) && !x.buscar(42),
+            "122 espacios reconocidos, bloque incorrecto e ID desconocido rechazados",out);
+        const auto* aula=buscarAulaCampus("Bloque d","203");
+        exigir(aula && aula->id==131 && x.registrar(42,"Falla de red",Tipo::RED,7,log,aula->id)
+            && x.buscar(42)->estado==Estado::RECIBIDA && x.clasificarSiguiente(5,log),
+            "D-203 se registra y clasifica por FIFO",out);
+        x.grafo().cerrar(5,7); x.grafo().cerrar(6,7);
+        exigir(!x.asignarSiguiente(log) && x.buscar(42)->posicionHeap==0
+            && x.grafo().restaurar(6,7) && x.asignarSiguiente(log)
+            && x.buscar(42)->ruta.costo==13 && x.buscar(42)->ubicacionCampus==131
+            && x.validarConsistencia(),"El aula se conserva al restaurar la ruta",out);
+    });
+    prueba("T24", "Mapa UPSA y actualizacion de la ruta", [&] {
+        namespace fs=std::filesystem;
+        const auto ruta=fs::temp_directory_path()/("upsa-"+std::to_string(
+            std::chrono::steady_clock::now().time_since_epoch().count())+".html");
+        const auto utf=ruta.u8string();
+        const std::string archivo(utf.begin(),utf.end());
+        auto datos=ruta; datos+=".datos.js";
+        SistemaAlerta360 x;
+        std::string error;
+        x.registrar(11,"Falla de red",Tipo::RED,3,log,131);
+        const bool creado=guardarMapaVisual(x,archivo,error);
+        x.clasificarSiguiente(5,log); x.asignarSiguiente(log);
+        const bool actualizado=guardarActualizacionMapa(x,archivo,error,false);
+        auto leer=[](const fs::path& f) {
+            std::ifstream entrada(f,std::ios::binary);
+            std::ostringstream texto; texto<<entrada.rdbuf(); return texto.str();
+        };
+        const auto html=leer(ruta), js=leer(datos);
+        fs::remove(ruta); fs::remove(datos);
+        exigir(creado && actualizado && html.find("data:image/png;base64,")!=std::string::npos
+            && html.find("\"bloque\":\"D\",\"aula\":\"203\"")!=std::string::npos
+            && js.find("\"activa\":false")!=std::string::npos
+            && js.find("\"ruta\":[0,2,1,3],\"costo\":8")!=std::string::npos,
+            "Imagen, bloque, aula, ruta y cierre de sesion publicados",out);
     });
     out << "\n=== Resumen: " << aprobadas << " aprobadas, " << fallidas << " fallidas ===\n";
     out << "\n--- Registro de operaciones y entradas de prueba ---\n" << log.str();

@@ -10,9 +10,14 @@
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: 1 Energia   2 Red   3 Equipo   4 Clima   5 Infraestructura   6 Otro
-Tipo: Descripcion (10-120 caracteres): 1 Biblioteca
+Tipo: Descripcion (10-120 caracteres): Bloque UPSA (A-E, 0 para volver): Aulas y laboratorios del bloque D:
+103  105  107  100  102  104  106  201  203  301  303  305  302  304  401  403  402  404  
+Aula (0 para cambiar bloque): D-203 Laboratorio de Redes | 2da. Planta
+Zona del ejercicio para Dijkstra (independiente del aula UPSA):
+1 Biblioteca
 2 Laboratorios
 3 Coliseo
 4 Residencias
@@ -32,9 +37,14 @@ Zona: Registrada 101: RECIBIDA, secuencia 1.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: 1 Energia   2 Red   3 Equipo   4 Clima   5 Infraestructura   6 Otro
-Tipo: Descripcion (10-120 caracteres): 1 Biblioteca
+Tipo: Descripcion (10-120 caracteres): Bloque UPSA (A-E, 0 para volver): Aulas y laboratorios del bloque D:
+103  105  107  100  102  104  106  201  203  301  303  305  302  304  401  403  402  404  
+Aula (0 para cambiar bloque): D-203 Laboratorio de Redes | 2da. Planta
+Zona del ejercicio para Dijkstra (independiente del aula UPSA):
+1 Biblioteca
 2 Laboratorios
 3 Coliseo
 4 Residencias
@@ -54,9 +64,14 @@ Zona: Registrada 102: RECIBIDA, secuencia 2.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: 1 Energia   2 Red   3 Equipo   4 Clima   5 Infraestructura   6 Otro
-Tipo: Descripcion (10-120 caracteres): 1 Biblioteca
+Tipo: Descripcion (10-120 caracteres): Bloque UPSA (A-E, 0 para volver): Aulas y laboratorios del bloque D:
+103  105  107  100  102  104  106  201  203  301  303  305  302  304  401  403  402  404  
+Aula (0 para cambiar bloque): D-203 Laboratorio de Redes | 2da. Planta
+Zona del ejercicio para Dijkstra (independiente del aula UPSA):
+1 Biblioteca
 2 Laboratorios
 3 Coliseo
 4 Residencias
@@ -76,10 +91,12 @@ Zona: Registrada 103: RECIBIDA, secuencia 3.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID 101 | RECIBIDA | gravedad 0 | ingreso 1
   Red | zona 3 (Coliseo)
   Falla de conexion
+  UPSA | Bloque D | D-203 Laboratorio de Redes | 2da. Planta
 Gravedad (1-5): Clasificada 101: PENDIENTE, gravedad 5.
 
 === ALERTA360 | SOPORTE DEL CAMPUS ===
@@ -93,10 +110,12 @@ Gravedad (1-5): Clasificada 101: PENDIENTE, gravedad 5.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID 102 | RECIBIDA | gravedad 0 | ingreso 2
   Red | zona 7 (Estadio)
   Falla de conexion
+  UPSA | Bloque D | D-203 Laboratorio de Redes | 2da. Planta
 Gravedad (1-5): Clasificada 102: PENDIENTE, gravedad 5.
 
 === ALERTA360 | SOPORTE DEL CAMPUS ===
@@ -110,10 +129,12 @@ Gravedad (1-5): Clasificada 102: PENDIENTE, gravedad 5.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID 103 | RECIBIDA | gravedad 0 | ingreso 3
   Red | zona 2 (Laboratorios)
   Falla de conexion
+  UPSA | Bloque D | D-203 Laboratorio de Redes | 2da. Planta
 Gravedad (1-5): Clasificada 103: PENDIENTE, gravedad 3.
 
 === ALERTA360 | SOPORTE DEL CAMPUS ===
@@ -127,6 +148,7 @@ Gravedad (1-5): Clasificada 103: PENDIENTE, gravedad 3.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: Gravedad actual: 3
 Nueva gravedad (1-5): Gravedad de 103 actualizada a 5.
@@ -142,17 +164,21 @@ Nueva gravedad (1-5): Gravedad de 103 actualizada a 5.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: --- Historial hacia adelante ---
 ID 101 | PENDIENTE | gravedad 5 | ingreso 1
   Red | zona 3 (Coliseo)
   Falla de conexion
+  UPSA | Bloque D | D-203 Laboratorio de Redes | 2da. Planta
 ID 102 | PENDIENTE | gravedad 5 | ingreso 2
   Red | zona 7 (Estadio)
   Falla de conexion
+  UPSA | Bloque D | D-203 Laboratorio de Redes | 2da. Planta
 ID 103 | PENDIENTE | gravedad 5 | ingreso 3
   Red | zona 2 (Laboratorios)
   Falla de conexion
+  UPSA | Bloque D | D-203 Laboratorio de Redes | 2da. Planta
 --- Historial hacia atras (IDs) ---
 103 102 101 
 --- BST inorden (IDs) ---
@@ -177,6 +203,7 @@ En cola: 0 (incluye canceladas sin descartar). Correcciones: 1.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: Deshecho: 103 vuelve a gravedad 3.
 
@@ -191,8 +218,10 @@ Opcion: Deshecho: 103 vuelve a gravedad 3.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
-Opcion: Asignada 101. Ruta: 0 -> 2 -> 1 -> 3; costo 8 min.
+Opcion: UPSA | D-203 Laboratorio de Redes | 2da. Planta
+Asignada 101. Ruta: 0 -> 2 -> 1 -> 3; costo 8 min.
 
 === ALERTA360 | SOPORTE DEL CAMPUS ===
 01 Registrar
@@ -205,6 +234,7 @@ Opcion: Asignada 101. Ruta: 0 -> 2 -> 1 -> 3; costo 8 min.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: Resuelta 101; conservada en historial.
 
@@ -219,6 +249,7 @@ Opcion: ID: Resuelta 101; conservada en historial.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: Solo se resuelve una ASIGNADA; estado actual: RESUELTA.
 
@@ -233,6 +264,7 @@ Opcion: ID: Solo se resuelve una ASIGNADA; estado actual: RESUELTA.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: 0: Central de soporte
 1: Biblioteca
@@ -314,8 +346,10 @@ Opcion:
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
-Opcion: Sin ruta a zona 7: 102 permanece PENDIENTE en el heap.
+Opcion: UPSA | D-203 Laboratorio de Redes | 2da. Planta
+Sin ruta a zona 7: 102 permanece PENDIENTE en el heap.
 
 === ALERTA360 | SOPORTE DEL CAMPUS ===
 01 Registrar
@@ -328,10 +362,12 @@ Opcion: Sin ruta a zona 7: 102 permanece PENDIENTE en el heap.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: ID 102 | PENDIENTE | gravedad 5 | ingreso 2
   Red | zona 7 (Estadio)
   Falla de conexion
+  UPSA | Bloque D | D-203 Laboratorio de Redes | 2da. Planta
 
 === ALERTA360 | SOPORTE DEL CAMPUS ===
 01 Registrar
@@ -344,6 +380,7 @@ Opcion: ID: ID 102 | PENDIENTE | gravedad 5 | ingreso 2
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: 0: Central de soporte
 1: Biblioteca
@@ -402,8 +439,10 @@ Opcion:
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
-Opcion: Asignada 102. Ruta: 0 -> 2 -> 1 -> 3 -> 4 -> 6 -> 7; costo 13 min.
+Opcion: UPSA | D-203 Laboratorio de Redes | 2da. Planta
+Asignada 102. Ruta: 0 -> 2 -> 1 -> 3 -> 4 -> 6 -> 7; costo 13 min.
 
 === ALERTA360 | SOPORTE DEL CAMPUS ===
 01 Registrar
@@ -416,9 +455,14 @@ Opcion: Asignada 102. Ruta: 0 -> 2 -> 1 -> 3 -> 4 -> 6 -> 7; costo 13 min.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: 1 Energia   2 Red   3 Equipo   4 Clima   5 Infraestructura   6 Otro
-Tipo: Descripcion (10-120 caracteres): 1 Biblioteca
+Tipo: Descripcion (10-120 caracteres): Bloque UPSA (A-E, 0 para volver): Aulas y laboratorios del bloque A:
+108  110  112  114  116  209  211  213  204  206  208  210  212  214  216  218  220  305  307  309  302  304  306  308  310  312  314  316  318  320  322  324  
+Aula (0 para cambiar bloque): A-108 Aula | 1ra. Planta
+Zona del ejercicio para Dijkstra (independiente del aula UPSA):
+1 Biblioteca
 2 Laboratorios
 3 Coliseo
 4 Residencias
@@ -438,6 +482,7 @@ Zona: Registrada 104: RECIBIDA, secuencia 4.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: Cancelada 104; conservada en historial.
 
@@ -452,6 +497,7 @@ Opcion: ID: Cancelada 104; conservada en historial.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: Se ignora 104 porque esta CANCELADA.
 No hay incidencias por clasificar.
@@ -467,6 +513,7 @@ No hay incidencias por clasificar.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: ID inexistente.
 
@@ -481,6 +528,7 @@ Opcion: ID: ID inexistente.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: No se cancela una RESUELTA.
 
@@ -495,8 +543,10 @@ Opcion: ID: No se cancela una RESUELTA.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
-Opcion: Asignada 103. Ruta: 0 -> 2; costo 2 min.
+Opcion: UPSA | D-203 Laboratorio de Redes | 2da. Planta
+Asignada 103. Ruta: 0 -> 2; costo 2 min.
 
 === ALERTA360 | SOPORTE DEL CAMPUS ===
 01 Registrar
@@ -509,6 +559,7 @@ Opcion: Asignada 103. Ruta: 0 -> 2; costo 2 min.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: No hay incidencias PENDIENTES (heap vacio).
 
@@ -523,23 +574,28 @@ Opcion: No hay incidencias PENDIENTES (heap vacio).
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: --- Historial hacia adelante ---
 ID 101 | RESUELTA | gravedad 5 | ingreso 1
   Red | zona 3 (Coliseo)
   Falla de conexion
+  UPSA | Bloque D | D-203 Laboratorio de Redes | 2da. Planta
   Ruta registrada: 0 -> 2 -> 1 -> 3; costo registrado 8 min.
 ID 102 | ASIGNADA | gravedad 5 | ingreso 2
   Red | zona 7 (Estadio)
   Falla de conexion
+  UPSA | Bloque D | D-203 Laboratorio de Redes | 2da. Planta
   Ruta registrada: 0 -> 2 -> 1 -> 3 -> 4 -> 6 -> 7; costo registrado 13 min.
 ID 103 | ASIGNADA | gravedad 3 | ingreso 3
   Red | zona 2 (Laboratorios)
   Falla de conexion
+  UPSA | Bloque D | D-203 Laboratorio de Redes | 2da. Planta
   Ruta registrada: 0 -> 2; costo registrado 2 min.
 ID 104 | CANCELADA | gravedad 0 | ingreso 4
   Red | zona 1 (Biblioteca)
   Falla de conexion
+  UPSA | Bloque A | A-108 Aula | 1ra. Planta
 --- Historial hacia atras (IDs) ---
 104 103 102 101 
 --- BST inorden (IDs) ---
@@ -564,5 +620,6 @@ En cola: 0 (incluye canceladas sin descartar). Correcciones: 0.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: Liberacion: heap=0, pila=0, cola=0, BST=4, lista=4.

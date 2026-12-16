@@ -8,6 +8,10 @@ abc
   
 corta
 Falla de energia
+Z
+D
+999
+d-203
 8
 3
 1

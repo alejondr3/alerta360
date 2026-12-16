@@ -2,3 +2,5 @@ Alerta360 · Declaración de asistencia de IA
 
 Se utilizó asistencia de IA en el desarrollo previo de las estructuras, el grafo, la coordinación y las pruebas. En esta revisión, Codex contrastó el repositorio alejondr3/alerta360 (375e1d2) con la consigna UPSA, adaptó el menú y las validaciones, retiró la vista web y el registro por aula, preparó pruebas de consola y redactó la documentación y el informe.
 Se conservaron el modelo de estructuras propias y las pruebas T01–T22 aplicables. Las zonas, conexiones y casos de aceptación proceden de UPSA_Alerta360_Proyecto_Integrador_B.pdf. No se atribuye a los integrantes una revisión o una defensa que aún no hayan realizado.
+
+En la revisión posterior se recuperaron el catálogo de maps.upsa.edu.bo y la ilustración generada con IA a partir del plano de Postgrado UPSA (https://postgrado.upsa.edu.bo/contacto). Codex integró el registro por aula y el mapa visual con las rutas del grafo académico, actualizó el informe y añadió T23 y T24.

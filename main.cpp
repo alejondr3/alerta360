@@ -3,7 +3,8 @@
 #include <limits>
 #include <stdexcept>
 #include <string>
-#include <sstream>
+#include "UbicacionesCampus.h"
+#include "MapaVisual.h"
 
 int ejecutarPruebas(std::ostream&);
 
@@ -50,6 +51,37 @@ int leerId() {
     return leerEntero("ID: ", 1, std::numeric_limits<int>::max());
 }
 
+const UbicacionCampus* leerAula() {
+    for (;;) {
+        std::cout << "Bloque UPSA (A-E, 0 para volver): ";
+        std::string entrada;
+        if (!std::getline(std::cin, entrada)) throw FinEntrada{};
+        const auto bloque = normalizarBloqueCampus(entrada);
+        if (bloque == "0") return nullptr;
+        if (bloque.size() != 1 || bloque[0] < 'A' || bloque[0] > 'E') {
+            std::cout << "Bloque invalido.\n";
+            continue;
+        }
+        std::cout << "Aulas y laboratorios del bloque " << bloque << ":\n";
+        for (int id = 1; id <= 205; ++id) {
+            const auto* p = buscarUbicacionCampus(id);
+            if (!p || !p->docente || normalizarBloqueCampus(p->bloque) != bloque) continue;
+            const std::string nombre = p->nombre;
+            std::cout << (nombre[1] == '-' ? nombre.substr(2,3) : "CIAP") << "  ";
+        }
+        for (;;) {
+            std::cout << "\nAula (0 para cambiar bloque): ";
+            if (!std::getline(std::cin, entrada)) throw FinEntrada{};
+            if (entrada == "0") break;
+            if (const auto* lugar = buscarAulaCampus(bloque, entrada)) {
+                std::cout << lugar->nombre << " | " << lugar->planta << '\n';
+                return lugar;
+            }
+            std::cout << "Aula no encontrada en ese bloque.";
+        }
+    }
+}
+
 void registrar(SistemaAlerta360& sistema) {
     const int id = leerId();
     if (sistema.buscar(id)) {
@@ -59,10 +91,13 @@ void registrar(SistemaAlerta360& sistema) {
     std::cout << "1 Energia   2 Red   3 Equipo   4 Clima   5 Infraestructura   6 Otro\n";
     const auto tipo = static_cast<Tipo>(leerEntero("Tipo: ", 1, 6));
     const auto descripcion = leerCampo("Descripcion (10-120 caracteres): ", 120);
+    const auto* aula = leerAula();
+    if (!aula) return;
+    std::cout << "Zona del ejercicio para Dijkstra (independiente del aula UPSA):\n";
     for (int i = 1; i < GrafoCampus::ZONAS; ++i)
         std::cout << i << " " << GrafoCampus::nombreZona(i) << '\n';
     const int zona = leerEntero("Zona: ", 1, 7);
-    sistema.registrar(id, descripcion, tipo, zona, std::cout);
+    sistema.registrar(id, descripcion, tipo, zona, std::cout, aula->id);
 }
 
 void gestionarRutas(GrafoCampus& grafo) {
@@ -87,44 +122,67 @@ void gestionarRutas(GrafoCampus& grafo) {
     }
 }
 
-void menu(SistemaAlerta360& sistema) {
-    using std::cout;
-    for (;;) {
-        cout << "\n=== ALERTA360 | SOPORTE DEL CAMPUS ===\n"
-                "01 Registrar\n02 Clasificar siguiente\n03 Cambiar gravedad\n"
-                "04 Deshacer gravedad\n05 Asignar siguiente\n06 Resolver\n"
-                "07 Cancelar\n08 Buscar por ID\n09 Listados e indicadores\n"
-                "10 Gestionar rutas\n00 Salir\n";
-        switch (leerEntero("Opcion: ", 0, 10)) {
-            case 0: return;
-            case 1: registrar(sistema); break;
-            case 2: {
-                const int id = sistema.siguienteClasificacion(cout);
-                if (id) {
-                    sistema.mostrarIncidencia(id, cout);
-                    sistema.clasificarSiguiente(leerEntero("Gravedad (1-5): ", 1, 5), cout);
-                }
-                break;
-            }
-            case 3: {
-                const int id = leerId();
-                const auto* dato = sistema.buscar(id);
-                if (!dato) cout << "ID inexistente.\n";
-                else if (dato->estado != Estado::PENDIENTE) cout << "Solo se cambia una PENDIENTE.\n";
-                else {
-                    cout << "Gravedad actual: " << dato->gravedad << '\n';
-                    sistema.cambiarGravedad(id, leerEntero("Nueva gravedad (1-5): ", 1, 5), cout);
-                }
-                break;
-            }
-            case 4: sistema.deshacerGravedad(cout); break;
-            case 5: sistema.asignarSiguiente(cout); break;
-            case 6: sistema.resolver(leerId(), cout); break;
-            case 7: sistema.cancelar(leerId(), cout); break;
-            case 8: sistema.mostrarIncidencia(leerId(), cout); break;
-            case 9: sistema.mostrarInformes(cout); break;
-            case 10: gestionarRutas(sistema.grafo()); break;
+void menu(SistemaAlerta360& sistema, bool visual) {
+    const std::string archivo = "mapa_alerta360.html";
+    std::string error;
+    bool activo = false;
+    auto abrir = [&]() {
+        if (!guardarMapaVisual(sistema, archivo, error)) {
+            std::cerr << error << '\n';
+            return;
         }
+        activo = true;
+        if (!abrirMapaVisual(archivo)) std::cout << "Abra " << archivo << " en su navegador.\n";
+    };
+    auto publicar = [&](bool enCurso) {
+        if (activo && !guardarActualizacionMapa(sistema, archivo, error, enCurso))
+            std::cerr << error << '\n';
+    };
+    if (visual) abrir();
+    try {
+        using std::cout;
+        for (;;) {
+            cout << "\n=== ALERTA360 | SOPORTE DEL CAMPUS ===\n"
+                    "01 Registrar\n02 Clasificar siguiente\n03 Cambiar gravedad\n"
+                    "04 Deshacer gravedad\n05 Asignar siguiente\n06 Resolver\n"
+                    "07 Cancelar\n08 Buscar por ID\n09 Listados e indicadores\n"
+                    "10 Gestionar rutas\n11 Ver mapa UPSA\n00 Salir\n";
+            switch (leerEntero("Opcion: ", 0, 11)) {
+                case 0: publicar(false); return;
+                case 1: registrar(sistema); break;
+                case 2: {
+                    const int id = sistema.siguienteClasificacion(cout);
+                    if (id) {
+                        sistema.mostrarIncidencia(id, cout);
+                        sistema.clasificarSiguiente(leerEntero("Gravedad (1-5): ", 1, 5), cout);
+                    }
+                    break;
+                }
+                case 3: {
+                    const int id = leerId();
+                    const auto* dato = sistema.buscar(id);
+                    if (!dato) cout << "ID inexistente.\n";
+                    else if (dato->estado != Estado::PENDIENTE) cout << "Solo se cambia una PENDIENTE.\n";
+                    else {
+                        cout << "Gravedad actual: " << dato->gravedad << '\n';
+                        sistema.cambiarGravedad(id, leerEntero("Nueva gravedad (1-5): ", 1, 5), cout);
+                    }
+                    break;
+                }
+                case 4: sistema.deshacerGravedad(cout); break;
+                case 5: sistema.asignarSiguiente(cout); break;
+                case 6: sistema.resolver(leerId(), cout); break;
+                case 7: sistema.cancelar(leerId(), cout); break;
+                case 8: sistema.mostrarIncidencia(leerId(), cout); break;
+                case 9: sistema.mostrarInformes(cout); break;
+                case 10: gestionarRutas(sistema.grafo()); break;
+                case 11: abrir(); break;
+            }
+            publicar(true);
+        }
+    } catch (const FinEntrada&) {
+        publicar(false);
+        throw;
     }
 }
 }
@@ -132,12 +190,13 @@ void menu(SistemaAlerta360& sistema) {
 int main(int argc, char* argv[]) {
     try {
         if (argc == 2 && std::string(argv[1]) == "--pruebas") return ejecutarPruebas(std::cout);
-        if (argc != 1) {
-            std::cerr << "Uso: alerta360 [--pruebas]\n";
+        const bool visual = argc == 2 && std::string(argv[1]) == "--visual";
+        if (argc != 1 && !visual) {
+            std::cerr << "Uso: alerta360 [--pruebas | --visual]\n";
             return 2;
         }
         SistemaAlerta360 sistema;
-        try { menu(sistema); }
+        try { menu(sistema, visual); }
         catch (const FinEntrada&) { std::cout << "\nFin de entrada.\n"; }
         sistema.cerrar(std::cout);
         return 0;

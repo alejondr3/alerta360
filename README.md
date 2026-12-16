@@ -18,7 +18,7 @@ En Windows use PowerShell, `chcp 65001` y `./alerta360.exe`. También se puede u
 
 | Opción | Operación |
 |---|---|
-| 01 | Registrar ID positivo único, tipo (1 energía, 2 red, 3 equipo, 4 clima, 5 infraestructura, 6 otro), descripción de 10 a 120 caracteres y zona 1–7. |
+| 01 | Registrar ID positivo único, tipo (1 energía, 2 red, 3 equipo, 4 clima, 5 infraestructura, 6 otro), descripción de 10 a 120 caracteres, bloque UPSA, aula y zona del grafo 1–7. |
 | 02 | Clasificar la primera recibida vigente con gravedad 1–5. El 5 es más urgente. |
 | 03 | Cambiar gravedad por ID de una pendiente. |
 | 04 | Deshacer la última corrección o descartarla si dejó de ser pendiente. |
@@ -28,7 +28,26 @@ En Windows use PowerShell, `chcp 65001` y `./alerta360.exe`. También se puede u
 | 08 | Buscar por ID y consultar la ruta histórica cuando exista. |
 | 09 | Ver historial en ambos sentidos, BST en orden, altura, totales y cinco próximas. |
 | 10 | Consultar vías, cambiar minutos (1), cerrar (2), restaurar el último costo (3) o volver (0). Elegir dos extremos de una vía existente. |
+| 11 | Abrir el mapa visual UPSA en el navegador. |
 | 00 | Liberar estructuras, mostrar cantidades y salir. |
+
+## Registro y mapa UPSA
+
+Ejemplo de registro en la opción 01, una respuesta por línea, en este orden
+\`\`\`text
+101
+2
+Falla de conexion
+D
+203
+2
+\`\`\`
+
+El bloque D y el aula 203 identifican el Laboratorio de Redes de la segunda planta. También se acepta D-203 en el campo de aula. El 0 permite cambiar de bloque o volver. El catálogo de referencia procede de maps.upsa.edu.bo y contiene 122 espacios docentes. El número final es la zona del ejercicio. Las zonas del PDF no tienen equivalencias oficiales por bloque. La opción 02 clasifica y la 05 calcula automáticamente la ruta del aviso con mayor prioridad.
+
+Use la opción 11 o inicie con \`./alerta360 --visual\`. La ilustración generada a partir del plano de Postgrado UPSA señala posiciones aproximadas por bloque. Elija una incidencia asignada y pulse **Ver ruta en el grafo**. Los minutos pertenecen al ejercicio. El mapa se actualiza mientras funciona la consola. Para ver resueltas o canceladas seleccione Todas en Más opciones.
+
+El mapa usa mapa_alerta360.html y mapa_alerta360.html.datos.js en la carpeta de ejecución. Manténgalos juntos y use una sesión por carpeta. Al cerrar queda una copia local de los últimos datos, que puede eliminarse. No se recupera al reiniciar.
 
 ## Grafo inicial
 
@@ -45,7 +64,7 @@ El grafo es simétrico. La diagonal vale 0 y −1 indica ausencia o cierre. Desd
 
 ## Evidencia reproducible
 
-T01–T10 comparten una sesión. T11–T22 preparan casos independientes. Las entradas programadas están en Pruebas.cpp y el registro con comprobaciones y operaciones en pruebas/resultados.txt. El código de salida es 0 si todas pasan.
+T01–T10 comparten una sesión. T11–T24 preparan casos independientes. Las entradas programadas están en Pruebas.cpp y el registro con comprobaciones y operaciones en pruebas/resultados.txt. El código de salida es 0 si todas pasan.
 
 En PowerShell reproduzca la sesión de aceptación con
 

@@ -13,10 +13,10 @@ class SistemaAlerta360 : private NoCopiable {
     GrafoCampus grafo_;
     long long secuencia_ = 0;
     void saltarCanceladas(std::ostream&);
-    bool crearRegistro(int id, const std::string&, Tipo, int zona, std::ostream&);
+    bool crearRegistro(int id, const std::string&, Tipo, int zona, std::ostream&, int ubicacion = 0);
 public:
     SistemaAlerta360() = default;
-    bool registrar(int id, const std::string& descripcion, Tipo tipo, int zona, std::ostream&);
+    bool registrar(int id, const std::string& descripcion, Tipo tipo, int zona, std::ostream&, int ubicacion = 0);
     int siguienteClasificacion(std::ostream&);
     bool clasificarSiguiente(int gravedad, std::ostream&);
     bool cambiarGravedad(int id, int gravedad, std::ostream&);
@@ -27,6 +27,7 @@ public:
     const Incidencia* buscar(int id) const { return indice_.buscar(id); }
     int proximos(int* ids, int limite) const { return heap_.proximos(ids, limite); }
     void mostrarIncidencia(int id, std::ostream&) const;
+    void exportarDatosMapa(std::ostream&) const;
     void mostrarInformes(std::ostream&) const;
     static void mostrarFicha(const Incidencia&, std::ostream&);
     GrafoCampus& grafo() { return grafo_; }

@@ -49,7 +49,7 @@ struct Incidencia {
     long long secuenciaIngreso;
     Estado estado = Estado::RECIBIDA;
     Ruta ruta;
-    // Referencia inversa al heap, -1 si no pertenece a el.
+    int ubicacionCampus = 0; // ID del catalogo, independiente del grafo.
     int posicionHeap = -1;
 
     Incidencia(int id_, const std::string& desc, Tipo tipo_, int zona_, long long sec)

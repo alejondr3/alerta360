@@ -1,9 +1,11 @@
+#include "UbicacionesCampus.h"
+#include "DatosJSON.h"
 #include "SistemaAlerta360.h"
 #include <limits>
 #include <ostream>
 #include <stdexcept>
 
-bool SistemaAlerta360::registrar(int id, const std::string& d, Tipo tipo, int zona, std::ostream& out) {
+bool SistemaAlerta360::registrar(int id, const std::string& d, Tipo tipo, int zona, std::ostream& out, int ubicacion) {
     bool contenido = false;
     for (char c : d) if (c != ' ' && c != '\t' && c != '\r' && c != '\n') contenido = true;
     const int t = static_cast<int>(tipo);
@@ -12,14 +14,20 @@ bool SistemaAlerta360::registrar(int id, const std::string& d, Tipo tipo, int zo
         out << "Datos invalidos: ID positivo, descripcion de 10 a 120 caracteres, tipo 1-6 y zona 1-7.\n";
         return false;
     }
-    return crearRegistro(id,d,tipo,zona,out);
+    const auto* lugar = buscarUbicacionCampus(ubicacion);
+    if (ubicacion && (!lugar || !lugar->docente)) {
+        out << "Aula fuera del catalogo UPSA.\n";
+        return false;
+    }
+    return crearRegistro(id,d,tipo,zona,out,ubicacion);
 }
-bool SistemaAlerta360::crearRegistro(int id, const std::string& d, Tipo tipo, int zona, std::ostream& out) {
+bool SistemaAlerta360::crearRegistro(int id, const std::string& d, Tipo tipo, int zona, std::ostream& out, int ubicacion) {
     if (indice_.buscar(id)) { out << "El ID ya existe.\n"; return false; }
     if (secuencia_ == std::numeric_limits<long long>::max()) {
         out << "Contador de ingresos agotado.\n"; return false;
     }
     Incidencia& dato = lista_.agregar(id, d, tipo, zona, secuencia_ + 1);
+    dato.ubicacionCampus = ubicacion;
     if (!indice_.insertar(dato)) throw std::logic_error("ID duplicado al insertar en BST.");
     cola_.encolar(id);
     ++secuencia_;
@@ -88,6 +96,8 @@ bool SistemaAlerta360::asignarSiguiente(std::ostream& out) {
     if (!heap_.cima(id)) { out << "No hay incidencias PENDIENTES (heap vacio).\n"; return false; }
     Incidencia* dato = indice_.buscar(id);
     if (!dato || dato->estado != Estado::PENDIENTE) throw std::logic_error("Cima del heap invalida.");
+    if (const auto* aula = buscarUbicacionCampus(dato->ubicacionCampus))
+        out << "UPSA | " << aula->nombre << " | " << aula->planta << '\n';
     const Ruta ruta = grafo_.dijkstra(0, dato->zona);
     if (!ruta.existe) {
         out << "Sin ruta a zona " << dato->zona << ": " << id << " permanece PENDIENTE en el heap.\n";
@@ -127,6 +137,8 @@ void SistemaAlerta360::mostrarFicha(const Incidencia& d, std::ostream& out) {
         << " | ";
     out << "zona " << d.zona << " (" << GrafoCampus::nombreZona(d.zona) << ")";
     out << "\n  " << d.descripcion << '\n';
+    if (const auto* lugar = buscarUbicacionCampus(d.ubicacionCampus))
+        out << "  UPSA | " << lugar->bloque << " | " << lugar->nombre << " | " << lugar->planta << '\n';
     if (d.ruta.existe) {
         out << "  Ruta registrada: ";
         for (int i = 0; i < d.ruta.longitud; ++i) out << (i ? " -> " : "") << d.ruta.nodos[i];
@@ -197,4 +209,41 @@ void SistemaAlerta360::cerrar(std::ostream& out) {
         << ", cola=" << cola_.limpiar() << ", BST=" << indice_.limpiar()
         << ", lista=" << lista_.limpiar() << ".\n";
     secuencia_ = 0;
+}
+
+void SistemaAlerta360::exportarDatosMapa(std::ostream& out) const {
+    out << "{\"incidencias\":[";
+    bool primera = true;
+    for (const auto* n = lista_.cabeza(); n; n = n->siguiente) {
+        const auto& d = n->dato;
+        const auto* p = buscarUbicacionCampus(d.ubicacionCampus);
+        const std::string nombre = p ? p->nombre : "";
+        const bool codigo = nombre.size() >= 5 && nombre[1] == '-';
+        if (!primera) out << ',';
+        primera = false;
+        out << "{\"id\":" << d.id << ",\"zona\":" << d.zona << ",\"ubicacion\":" << d.ubicacionCampus
+            << ",\"referenciaPlano\":" << 0
+            << ",\"gravedad\":" << d.gravedad << ",\"secuencia\":" << d.secuenciaIngreso << ",\"estado\":";
+        escribirCadenaJSON(out,nombreEstado(d.estado));
+        out << ",\"descripcion\":"; escribirCadenaJSON(out,d.descripcion);
+        out << ",\"bloque\":"; escribirCadenaJSON(out,codigo ? normalizarBloqueCampus(p->bloque) : "");
+        out << ",\"aula\":"; escribirCadenaJSON(out,codigo ? nombre.substr(2,3) : "");
+        out << ",\"tipo\":"; escribirCadenaJSON(out,nombreTipo(d.tipo));
+        out << ",\"ruta\":[";
+        for (int i = 0; i < d.ruta.longitud; ++i) out << (i ? "," : "") << d.ruta.nodos[i];
+        out << "],\"costo\":" << d.ruta.costo << '}';
+    }
+    out << "],\"zonas\":[";
+    for (int z = 0; z < 8; ++z) {
+        out << (z ? "," : ""); escribirCadenaJSON(out,GrafoCampus::nombreZona(z));
+    }
+    out << "],\"aristas\":[";
+    primera = true;
+    for (int a = 0; a < 8; ++a) for (int b = a+1; b < 8; ++b) {
+        const int costo = grafo_.costo(a,b);
+        if (costo <= 0) continue;
+        out << (primera ? "" : ",") << '[' << a << ',' << b << ',' << costo << ']';
+        primera = false;
+    }
+    out << "]}";
 }

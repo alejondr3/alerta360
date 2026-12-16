@@ -10,15 +10,22 @@
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
-Opcion: Entrada invalida. Ingrese un entero entre 0 y 10.
-Opcion: Entrada invalida. Ingrese un entero entre 0 y 10.
+Opcion: Entrada invalida. Ingrese un entero entre 0 y 11.
+Opcion: Entrada invalida. Ingrese un entero entre 0 y 11.
 Opcion: ID: Entrada invalida. Ingrese un entero entre 1 y 2147483647.
 ID: 1 Energia   2 Red   3 Equipo   4 Clima   5 Infraestructura   6 Otro
 Tipo: Entrada invalida. Ingrese un entero entre 1 y 6.
 Tipo: Descripcion (10-120 caracteres): Campo invalido. Ingrese de 10 a 120 caracteres.
 Descripcion (10-120 caracteres): Campo invalido. Ingrese de 10 a 120 caracteres.
-Descripcion (10-120 caracteres): 1 Biblioteca
+Descripcion (10-120 caracteres): Bloque UPSA (A-E, 0 para volver): Bloque invalido.
+Bloque UPSA (A-E, 0 para volver): Aulas y laboratorios del bloque D:
+103  105  107  100  102  104  106  201  203  301  303  305  302  304  401  403  402  404  
+Aula (0 para cambiar bloque): Aula no encontrada en ese bloque.
+Aula (0 para cambiar bloque): D-203 Laboratorio de Redes | 2da. Planta
+Zona del ejercicio para Dijkstra (independiente del aula UPSA):
+1 Biblioteca
 2 Laboratorios
 3 Coliseo
 4 Residencias
@@ -39,6 +46,7 @@ Zona: Registrada 1: RECIBIDA, secuencia 1.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: El ID ya existe.
 
@@ -53,6 +61,7 @@ Opcion: ID: El ID ya existe.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: Solo se resuelve una ASIGNADA; estado actual: RECIBIDA.
 
@@ -67,10 +76,12 @@ Opcion: ID: Solo se resuelve una ASIGNADA; estado actual: RECIBIDA.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID 1 | RECIBIDA | gravedad 0 | ingreso 1
   Energia | zona 3 (Coliseo)
   Falla de energia
+  UPSA | Bloque D | D-203 Laboratorio de Redes | 2da. Planta
 Gravedad (1-5): Entrada invalida. Ingrese un entero entre 1 y 5.
 Gravedad (1-5): Entrada invalida. Ingrese un entero entre 1 y 5.
 Gravedad (1-5): Clasificada 1: PENDIENTE, gravedad 5.
@@ -86,6 +97,7 @@ Gravedad (1-5): Clasificada 1: PENDIENTE, gravedad 5.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: Solo se resuelve una ASIGNADA; estado actual: PENDIENTE.
 
@@ -100,6 +112,7 @@ Opcion: ID: Solo se resuelve una ASIGNADA; estado actual: PENDIENTE.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: 0: Central de soporte
 1: Biblioteca
@@ -159,6 +172,7 @@ Opcion:
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: ID: Cancelada 1; conservada en historial.
 
@@ -173,6 +187,7 @@ Opcion: ID: Cancelada 1; conservada en historial.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: Pila de deshacer vacia.
 
@@ -187,11 +202,13 @@ Opcion: Pila de deshacer vacia.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: --- Historial hacia adelante ---
 ID 1 | CANCELADA | gravedad 5 | ingreso 1
   Energia | zona 3 (Coliseo)
   Falla de energia
+  UPSA | Bloque D | D-203 Laboratorio de Redes | 2da. Planta
 --- Historial hacia atras (IDs) ---
 1 
 --- BST inorden (IDs) ---
@@ -216,5 +233,6 @@ En cola: 0 (incluye canceladas sin descartar). Correcciones: 0.
 08 Buscar por ID
 09 Listados e indicadores
 10 Gestionar rutas
+11 Ver mapa UPSA
 00 Salir
 Opcion: Liberacion: heap=0, pila=0, cola=0, BST=1, lista=1.
