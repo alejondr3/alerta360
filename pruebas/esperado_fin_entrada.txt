@@ -1,2 +1,0 @@
-Fin de entrada
-cola=1, BST=1, lista=1

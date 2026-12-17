@@ -1,9 +1,0 @@
-Entrada invalida
-Campo invalido
-El ID ya existe
-estado actual: RECIBIDA
-estado actual: PENDIENTE
-0 <-> 1: 9 min
-Cancelada 1
-Pila de deshacer vacia
-CANCELADA: 1
